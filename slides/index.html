@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Más allá del notebook</title>
+  <link rel="stylesheet" href="vendor/reveal/reset.css">
+  <link rel="stylesheet" href="vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+  <!-- ===================== Opening, 8:00-8:15 ===================== -->
+
+  <section>
+    <div class="cover">
+      <p class="kicker">Taller · Universidad Javeriana</p>
+      <h1>Más allá del notebook</h1>
+      <div class="rule"></div>
+      <p class="lead">Qué se necesita para llevar un modelo de machine learning a producción,<br>y por qué los modelos fallan en silencio.</p>
+      <p class="muted">Juan Felipe Contreras · Senior Data Scientist &amp; ML/AI Engineer</p>
+    </div>
+    <aside class="notes">8:00. Bienvenida. Cuatro horas, siete laboratorios, un solo caso: puntaje de crédito.</aside>
+  </section>
+
+  <section>
+    <p class="kicker">Quién soy</p>
+    <div class="presenter">
+      <div class="avatar">JC<img src="assets/foto.jpg" alt="Foto de Juan Felipe Contreras" onerror="this.remove()"></div>
+      <div>
+        <h2>Juan Felipe Contreras</h2>
+        <p class="lead">Senior Data Scientist &amp; ML/AI Engineer</p>
+        <ul>
+          <li>Modelos de ML en producción</li>
+          <li>Monitoreo de modelos</li>
+          <li>Riesgo de crédito</li>
+        </ul>
+      </div>
+      <div class="qr">
+        <img src="assets/qr-linkedin.svg" alt="Código QR al perfil de LinkedIn">
+        <p><a href="https://www.linkedin.com/in/juanf-contreras/">linkedin.com/in/juanf-contreras</a></p>
+      </div>
+    </div>
+    <aside class="notes">Presentación breve (1-2 minutos). Pregunta al grupo: ¿quién ha puesto un modelo a funcionar para otra persona?</aside>
+  </section>
+
+  <section>
+    <p class="kicker">El problema</p>
+    <h2>Un modelo puede fallar sin lanzar un solo error</h2>
+    <div class="cols">
+      <div class="card">
+        <h3>El software suele fallar a la vista</h3>
+        <p>Excepción, error 500, alerta. Alguien se entera el mismo día.</p>
+      </div>
+      <div class="card alt">
+        <h3>Un modelo falla en silencio</h3>
+        <p>Responde <code>200 OK</code> con una probabilidad bien formada y equivocada.</p>
+      </div>
+    </div>
+    <div class="callout">
+      <p>Cambian los solicitantes, un sistema envía otras unidades o la relación entre datos e impago se mueve. En crédito, la respuesta correcta llega <strong>meses o años después</strong>.</p>
+    </div>
+    <aside class="notes">Pide ejemplos antes de mostrar el recuadro. La idea que se repite todo el día: sin errores no significa sin fallas.</aside>
+  </section>
+
+  <section>
+    <p class="kicker">El caso</p>
+    <h2>¿Este solicitante pagará su préstamo?</h2>
+    <p>Préstamos públicos de <strong>Lending Club</strong> (2007–2018): 1,35 millones de préstamos ya resueltos, solo con variables conocidas al momento de la solicitud. Datos en <a href="https://zenodo.org/records/11295916">Zenodo</a>, licencia CC-BY-4.0.</p>
+    <div class="cols">
+      <div class="card">
+        <h3>Real</h3>
+        <ul>
+          <li>Solicitudes e impagos</li>
+          <li>Censura de etiquetas</li>
+        </ul>
+      </div>
+      <div class="card alt">
+        <h3>Fabricado para el taller <span class="badge">SINTÉTICO</span></h3>
+        <ul>
+          <li>Atributos protegidos (grupo y edad)</li>
+          <li>Escenarios de drift y errores de integración</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small muted" style="margin-top: 1.2em">El material sobre cumplimiento es educativo y <strong>no es asesoría legal</strong>.</p>
+    <aside class="notes">Insistir: nada de lo sintético es un hallazgo sobre personas reales. Los grupos G1/G2 no corresponden a ninguna categoría demográfica.</aside>
+  </section>
+
+  <section>
+    <p class="kicker">La mañana</p>
+    <h2>Siete preguntas, siete laboratorios</h2>
+    <table>
+      <thead><tr><th>Hora</th><th>Bloque</th><th>Al terminar podrás…</th></tr></thead>
+      <tbody>
+        <tr><td>8:15</td><td>1 · Evaluar como se va a usar</td><td>evaluar con split temporal, por periodo</td></tr>
+        <tr><td>8:50</td><td>2 · ¿Drift o etiquetas incompletas?</td><td>revisar la madurez de las etiquetas</td></tr>
+        <tr><td>9:20</td><td>3 · Lo que el monitoreo ve</td><td>separar monitoreo de entradas y de resultados</td></tr>
+        <tr class="break"><td>9:55</td><td>Pausa</td><td></td></tr>
+        <tr><td>10:05</td><td>4 · Calibrar las probabilidades</td><td>medir y corregir el nivel de las probabilidades</td></tr>
+        <tr><td>10:35</td><td>5 · Auditoría de proxies</td><td>distinguir fuga de información e impacto</td></tr>
+        <tr><td>11:20</td><td>6 · Del notebook al servicio</td><td>nombrar lo que falta para producción</td></tr>
+        <tr><td>11:38</td><td>7 · Monitorear el servicio</td><td>saber qué se detecta hoy y qué mucho después</td></tr>
+      </tbody>
+    </table>
+    <aside class="notes">Cierre y preguntas a las 11:52.</aside>
+  </section>
+
+  <section>
+    <p class="kicker">Antes de empezar</p>
+    <h2>Prepara tu entorno</h2>
+    <div class="cols wide-left">
+      <div>
+        <div class="card">
+          <h3>Opción recomendada: Google Colab</h3>
+          <p>Nada que instalar. Abre <code>notebooks/01_temporal_baseline.ipynb</code> desde GitHub y ejecuta la primera celda.</p>
+        </div>
+        <div class="card alt" style="margin-top: 20px">
+          <h3>Alternativa: devcontainer</h3>
+          <p>Clona el repositorio, ábrelo en VS Code → <em>Reopen in Container</em> (corre <code>make setup</code>).</p>
+        </div>
+        <p class="small muted" style="margin-top: 1em">La primera ejecución descarga los datos (~167 MB). No necesitas cuenta de Kaggle.</p>
+      </div>
+      <div class="qr">
+        <img src="assets/qr-repo.svg" alt="Código QR al repositorio del taller">
+        <p><a href="https://github.com/contreras-juan/credit-drift-workshop/tree/main">github.com/contreras-juan/credit-drift-workshop</a><br><span class="muted">rama main</span></p>
+      </div>
+    </div>
+    <aside class="notes">Que todos lancen la descarga ahora, mientras hablamos. Verificar manos levantadas antes del bloque 1.</aside>
+  </section>
+
+  <!-- ===================== Block 1, 8:15-8:50 ===================== -->
+
+  <section>
+<div class="cover">
+      <p class="kicker">Bloque 1 · Evaluar como se va a usar</p>
+      <h2 class="hook">Tu notebook dice 0,66.<br>¿Qué dirá producción?</h2>
+      <div class="rule"></div>
+      <p class="lead muted">Apuesta antes de ejecutar nada: ¿más, igual o menos?</p>
+    </div>
+    <aside class="notes">8:15. Que voten y anoten la apuesta. No adelantar la respuesta.</aside>
+  </section>
+
+  <section>
+<p class="kicker">Bloque 1 · Evaluar como se va a usar</p>
+    <h2>El modelo se entrena con el pasado y se usa en el futuro</h2>
+    <div class="cols">
+      <div class="card"><h3>Split aleatorio</h3><p>Entrenamiento y prueba mezclan los mismos meses. El modelo estudia el periodo en el que lo califican.</p></div>
+      <div class="card alt"><h3>Split temporal</h3><p>Entrena con 2012–2014 y prueba con lo originado después. Así se usa de verdad.</p></div>
+    </div>
+    <h3 style="margin-top: 1.2em">Dos preguntas distintas, medidas por trimestre</h3>
+    <ul>
+      <li><strong>AUC:</strong> ¿los préstamos riesgosos quedan ordenados por encima de los seguros?</li>
+      <li><strong>O/E</strong> (impagos observados / esperados): ¿las probabilidades son correctas? 1,0 es perfecto; 1,4 es 40 % más impagos de los predichos.</li>
+    </ul>
+    <aside class="notes">Preguntar: ¿puede un modelo ordenar bien y aun así tener mal las probabilidades? Sí: multiplicar todo por 0,5 no cambia el AUC.</aside>
+  </section>
+
+  <section>
+<p class="kicker">Bloque 1 · Evaluar como se va a usar · Laboratorio</p>
+    <h2>Abre <code>01_temporal_baseline</code></h2>
+    <p class="lead">Compara el número del notebook con el número que respeta el tiempo.</p>
+    <div class="cols">
+      <div class="card"><h3>Haz</h3><ol><li>Ejecuta el split aleatorio</li><li>Ejecuta el split temporal</li><li>Grafica AUC y O/E por trimestre</li></ol></div>
+      <div class="card alt"><h3>Discute</h3><p>A partir de 2016Q2, AUC y O/E cuentan historias distintas. ¿Con cuál activarías una alerta?</p></div>
+    </div>
+    <p class="small" style="margin-top: 1.2em"><a href="https://colab.research.google.com/github/contreras-juan/credit-drift-workshop/blob/main/notebooks/01_temporal_baseline.ipynb">Abrir en Google Colab →</a></p>
+    <aside class="notes">Unos 25 minutos. Si alguien no logra descargar los datos, que trabaje en pareja.</aside>
+  </section>
+
+  <section>
+<p class="kicker">Bloque 1 · Evaluar como se va a usar · Lo que vimos</p>
+    <h2>AUC casi igual: 0,664 y 0,656. Lo que salta es O/E</h2>
+    <img class="figure" src="assets/fig-temporal.svg" alt="AUC estable y O/E que salta desde 2016Q2, por trimestre de originación">
+    <p class="small muted">Figura: corrida completa del repositorio. En tu laboratorio, con una muestra, varía un poco.</p>
+    <aside class="notes">La historia de libro (el split aleatorio infla mucho el AUC) no se cumple en estos datos, y solo se sabe después de medir. Antes de gritar drift: ¿podemos confiar en las etiquetas recientes?</aside>
+  </section>
+
+  <!-- ===================== Block 2, 8:50-9:20 ===================== -->
+
+  <section>
+<div class="cover">
+      <p class="kicker">Bloque 2 · ¿Drift o etiquetas incompletas?</p>
+      <h2 class="hook">Los impagos saltan casi 40 % en un trimestre.<br>¿Reentrenas?</h2>
+      <div class="rule"></div>
+      <p class="lead muted">De 16,1 % en 2016Q1 a 22,4 % en 2016Q2 (préstamos a 36 meses).</p>
+    </div>
+    <aside class="notes">8:50. Votación: reentrenar, esperar o investigar. Pedir una razón a cada grupo.</aside>
+  </section>
+
+  <section>
+<p class="kicker">Bloque 2 · ¿Drift o etiquetas incompletas?</p>
+    <h2>Una etiqueta tarda en madurar</h2>
+    <p>Un préstamo a 36 meses solo tiene respuesta definitiva cuando se paga o se castiga.</p>
+    <div class="flow">
+      <div class="step">Se origina</div><div class="arrow">→</div>
+      <div class="step">Sigue pagando<br><span class="small muted">sin etiqueta</span></div><div class="arrow">→</div>
+      <div class="step">Pagado o castigado<br><span class="small muted">con etiqueta</span></div>
+    </div>
+    <div class="callout"><p>Si solo miras los préstamos <strong>terminados</strong>, las cohortes recientes sobrerrepresentan a quienes fallaron temprano.</p></div>
+    <p style="margin-top: 1em">Regla del laboratorio: una cohorte está madura si <code>último mes + 36 + 3 meses ≤ corte de datos</code> (marzo de 2019).</p>
+    <aside class="notes">Analogía: calcular la tasa de reprobados mirando solo a quienes ya salieron del curso, cuando los primeros en salir son los que lo abandonan.</aside>
+  </section>
+
+  <section>
+<p class="kicker">Bloque 2 · ¿Drift o etiquetas incompletas? · Laboratorio</p>
+    <h2>Abre <code>02_label_censoring</code></h2>
+    <p class="lead">Antes de interpretar un cambio, revisa cuántos préstamos tienen respuesta.</p>
+    <div class="cols">
+      <div class="card"><h3>Haz</h3><ol><li>Calcula la proporción con etiqueta</li><li>Compara impago observado y predicho</li><li>Quédate solo con cohortes maduras</li></ol></div>
+      <div class="card alt"><h3>Discute</h3><p>Un tablero sobre préstamos resueltos habría disparado una alarma en 2016Q2. ¿Habría tenido razón?</p></div>
+    </div>
+    <p class="small" style="margin-top: 1.2em"><a href="https://colab.research.google.com/github/contreras-juan/credit-drift-workshop/blob/main/notebooks/02_label_censoring.ipynb">Abrir en Google Colab →</a></p>
+    <aside class="notes">Unos 20 minutos. Este laboratorio usa una tabla agregada: no necesita descargar nada más.</aside>
+  </section>
+
+  <section>
+<p class="kicker">Bloque 2 · ¿Drift o etiquetas incompletas? · Lo que vimos</p>
+    <h2>El salto aparece justo donde faltan etiquetas</h2>
+    <img class="figure" src="assets/fig-censoring.svg" alt="La proporción de préstamos con etiqueta cae desde 2016Q2, cuando sube el impago observado">
+    <p class="small">Cohortes maduras: O/E <strong>1,09</strong>. No maduras: <strong>1,31</strong>. El AUC casi no cambia (0,643 y 0,653).</p>
+    <aside class="notes">Es evidencia circunstancial fuerte, no una prueba. La falla silenciosa puede venir de los datos de evaluación y no del modelo. Pregunta puente: si las etiquetas tardan años, ¿qué monitoreamos mientras tanto?</aside>
+  </section>
+
+  <!-- ===================== Block 3, 9:20-9:55 ===================== -->
+
+  <section>
+<div class="cover">
+      <p class="kicker">Bloque 3 · Lo que el monitoreo ve y lo que no</p>
+      <h2 class="hook">Todas las entradas se ven estables.<br>¿El modelo está bien?</h2>
+      <div class="rule"></div>
+      <p class="lead muted">Sin etiquetas nuevas, las entradas son lo único que puedes mirar hoy.</p>
+    </div>
+    <aside class="notes">9:20. Pedir un ejemplo de algo que cambie sin que cambien las entradas.</aside>
+  </section>
+
+  <section>
+<p class="kicker">Bloque 3 · Lo que el monitoreo ve y lo que no</p>
+    <h2>Dos tipos de monitoreo</h2>
+    <div class="cols">
+      <div class="card">
+        <h3>Entradas: PSI</h3>
+        <p>Compara la distribución actual de cada variable con la de entrenamiento.</p>
+        <p>&lt; 0,10 estable · &gt; 0,25 cambio grande</p>
+        <p class="muted">Disponible el mismo día.</p>
+      </div>
+      <div class="card alt">
+        <h3>Resultados: AUC y O/E</h3>
+        <p>Compara las predicciones con lo que realmente pasó.</p>
+        <p>Ve si cambió la relación entre entradas e impago.</p>
+        <p class="muted">Disponible cuando maduran las etiquetas.</p>
+      </div>
+    </div>
+    <div class="callout"><p><span class="badge">SINTÉTICO</span> Los datos reales de 2015 no muestran drift material, así que en este laboratorio <strong>lo fabricamos</strong>.</p></div>
+    <aside class="notes">Los umbrales de PSI son una regla práctica, no una ley.</aside>
+  </section>
+
+  <section class="dense">
+    <p class="kicker">Bloque 3 · Lo que el monitoreo ve y lo que no</p>
+    <h2>PSI: Population Stability Index</h2>
+    <p>Un número que mide <strong>cuánto cambió la distribución</strong> de una variable entre el entrenamiento y hoy.</p>
+    <div class="formula">PSI = Σ<sub>i</sub> (a<sub>i</sub> − e<sub>i</sub>) · ln(a<sub>i</sub> / e<sub>i</sub>)</div>
+    <p class="small muted">e<sub>i</sub>: proporción en el tramo <em>i</em> al entrenar (esperada) · a<sub>i</sub>: proporción hoy (actual). Tramos: deciles del entrenamiento o categorías.</p>
+    <p class="small">Ejemplo: un tramo pasa de 10 % a 20 % y aporta (0,20 − 0,10) · ln 2 ≈ <strong>0,07</strong>. El PSI suma todos los tramos.</p>
+    <h3 style="margin-top: 0.8em">¿Por qué importa en producción?</h3>
+    <ul>
+      <li>No necesita etiquetas: se calcula el mismo día.</li>
+      <li>Avisa cuando el modelo recibe datos distintos a los que aprendió: otra población o un error de integración.</li>
+      <li>Señala <strong>qué variable</strong> revisar primero.</li>
+    </ul>
+    <aside class="notes">Cada término es positivo o cero, así que los cambios no se cancelan. Los tramos vacíos se reemplazan por 0,0001 para evitar log(0); los valores faltantes tienen su propio tramo. Un PSI alto pide investigar, no reentrenar de inmediato.</aside>
+  </section>
+
+  <section>
+<p class="kicker">Bloque 3 · Lo que el monitoreo ve y lo que no · Laboratorio</p>
+    <h2>Abre <code>03_drift_monitoring</code></h2>
+    <p class="lead">Inyecta drift <span class="badge">SINTÉTICO</span> y mira qué control lo detecta.</p>
+    <div class="cols">
+      <div class="card"><h3>Haz</h3><ol><li>Inyecta los dos cambios</li><li>Calcula PSI por variable</li><li>Sigue AUC y O/E mes a mes</li></ol></div>
+      <div class="card alt"><h3>Discute</h3><p>¿Cuál de los cambios inyectados detecta PSI? ¿Cuál le resulta invisible, y por qué?</p></div>
+    </div>
+    <p class="small" style="margin-top: 1.2em"><a href="https://colab.research.google.com/github/contreras-juan/credit-drift-workshop/blob/main/notebooks/03_drift_monitoring.ipynb">Abrir en Google Colab →</a></p>
+    <aside class="notes">Unos 20 minutos. Cambios: ingreso baja hasta 15 % y DTI sube hasta 4 puntos (entradas); solicitantes con FICO alto incumplen más (relación).</aside>
+  </section>
+
+  <section>
+<p class="kicker">Bloque 3 · Lo que el monitoreo ve y lo que no · Lo que vimos <span class="badge">SINTÉTICO</span></p>
+    <h2>PSI ve el DTI y no ve el cambio en FICO</h2>
+    <img class="figure short" src="assets/fig-synthetic-drift.svg" alt="Drift sintético: el AUC cae y O/E sube frente a los datos reales">
+    <p class="small">PSI en 2015Q4: <code>dti_n</code> <strong>0,32</strong> · <code>revenue</code> 0,06 · <code>fico_n</code> <strong>0,004</strong>. El monitoreo de entradas es necesario, no suficiente.</p>
+    <aside class="notes">AUC de diciembre: 0,645 real y 0,549 sintético. Pregunta: ¿cuándo tendrías estas etiquetas en la vida real? Pedir una política de alertas: señal, umbral, a quién y qué pasa después.</aside>
+  </section>
+
+  <!-- ===================== Break, 9:55-10:05 ===================== -->
+
+  <section>
+<div class="cover">
+      <p class="kicker">9:55 – 10:05</p>
+      <h1>Pausa</h1>
+      <div class="rule"></div>
+      <p class="lead muted">A la vuelta: ¿las probabilidades del modelo son ciertas?</p>
+    </div>
+    <aside class="notes">Aprovechar para resolver problemas de entorno.</aside>
+  </section>
+
+  <!-- ===================== Block 4, 10:05-10:35 ===================== -->
+
+  <section>
+<div class="cover">
+      <p class="kicker">Bloque 4 · Calibrar las probabilidades</p>
+      <h2 class="hook">El AUC no se movió.<br>¿Las probabilidades siguen siendo ciertas?</h2>
+      <div class="rule"></div>
+      <p class="lead muted">Un modelo puede ordenar perfecto y decir un número equivocado.</p>
+    </div>
+    <aside class="notes">10:05. Preguntar: si multiplico todas las probabilidades por 0,5, ¿qué pasa con el AUC? ¿Y con la provisión de pérdidas?</aside>
+  </section>
+
+  <section>
+<p class="kicker">Bloque 4 · Calibrar las probabilidades</p>
+    <h2>Ordenar no es acertar el número</h2>
+    <div class="cols">
+      <div class="card">
+        <h3>Discriminación: AUC</h3>
+        <p>¿Los préstamos riesgosos quedan por encima de los seguros?</p>
+        <p class="muted">Solo depende del orden.</p>
+      </div>
+      <div class="card alt">
+        <h3>Calibración: O/E</h3>
+        <p>De los que dijiste 20 %, ¿incumplió uno de cada cinco?</p>
+        <p class="muted">Precio, provisiones y umbrales dependen de esto.</p>
+      </div>
+    </div>
+    <div class="callout"><p>Con 2012-2013 como entrenamiento, el modelo predice 16 % y el impago real en 2015 es 20 %: faltan <strong>313 millones de USD</strong> en la pérdida esperada, con un AUC de 0,648.</p></div>
+    <aside class="notes">La cuenta de dinero es una simplificación pedagógica: probabilidad por monto, sin recuperaciones. Calibrar es un mapa monótono: no cambia el orden, corrige el nivel. Isotónica = función escalonada; la versión suavizada de calibre quita los escalones.</aside>
+  </section>
+
+  <section class="dense">
+<p class="kicker">Bloque 4 · Calibrar las probabilidades</p>
+    <h2>Calibrar es aprender un mapa monótono</h2>
+    <p>Del <strong>puntaje del modelo</strong> a la <strong>frecuencia real de impago</strong>, usando datos con etiqueta que el modelo no vio.</p>
+    <div class="cols">
+      <div class="card"><h3>Qué hace</h3><p>Corrige el nivel (el O/E) y <strong>no cambia el orden</strong>: el AUC se mantiene.</p></div>
+      <div class="card alt"><h3>Qué no hace</h3><p>No arregla un modelo que dejó de separar bien (eso se resuelve reentrenando) ni reemplaza el monitoreo: una calibración también envejece.</p></div>
+    </div>
+    <h3 style="margin-top: 0.8em">Dos formas de ajustar el mapa</h3>
+    <ul>
+      <li><strong>Isotónica:</strong> una función escalonada que no supone ninguna forma. Junta muchos puntajes en el mismo valor y puede devolver 0.</li>
+      <li><strong>Isotónica suavizada:</strong> la misma idea con una curva continua, sin escalones.</li>
+    </ul>
+    <aside class="notes">Analogía del pronóstico del clima: ordenar los días del más al menos lluvioso (discriminación) es distinto de que el "70 %" signifique que llovió 7 de cada 10 veces (calibración). La alternativa clásica es la sigmoide de Platt, que impone una curva en S. La versión suavizada usa SmoothedIsotonicRegression del paquete calibre.</aside>
+  </section>
+
+  <section>
+<p class="kicker">Bloque 4 · Calibrar las probabilidades</p>
+    <h2>La ventana de calibración importa</h2>
+    <div class="flow">
+      <div class="step">Entrenamiento<br><span class="small muted">2012–2013</span></div><div class="arrow">→</div>
+      <div class="step">Calibración<br><span class="small muted">2014</span></div><div class="arrow">→</div>
+      <div class="step">Prueba<br><span class="small muted">2015 a 2016Q1</span></div>
+    </div>
+    <ol>
+      <li><strong>Propia:</strong> distinta del entrenamiento y de la prueba. Calibrar con la prueba destruye tu holdout.</li>
+      <li><strong>Reciente:</strong> describe el mundo más cercano al uso.</li>
+      <li><strong>Madura:</strong> solo cohortes con etiquetas completas (bloque 2).</li>
+      <li><strong>Temporal:</strong> después del entrenamiento y antes de la prueba.</li>
+    </ol>
+    <aside class="notes">Matiz honesto del notebook: 2014 es razonablemente madura, pero los préstamos a 60 meses originados ese año pueden tener etiquetas incompletas en este archivo. Madura es una cuestión de grado.</aside>
+  </section>
+
+  <section>
+<p class="kicker">Bloque 4 · Calibrar las probabilidades · Laboratorio</p>
+    <h2>Abre <code>04_calibration</code></h2>
+    <p class="lead">Calibra con una ventana propia, reciente y madura.</p>
+    <div class="cols">
+      <div class="card"><h3>Haz</h3><ol><li>Mide el O/E del modelo sin calibrar</li><li>Calibra con isotónica suavizada</li><li>Repite con etiquetas inmaduras</li></ol></div>
+      <div class="card alt"><h3>Discute</h3><p>¿Por qué el O/E no llega a 1? ¿Qué pasa si calibras con la ventana equivocada?</p></div>
+    </div>
+    <p class="small" style="margin-top: 1.2em"><a href="https://colab.research.google.com/github/contreras-juan/credit-drift-workshop/blob/main/notebooks/04_calibration.ipynb">Abrir en Google Colab →</a></p>
+    <aside class="notes">Unos 15 minutos. Resultados: O/E 1,25 sin calibrar, 1,10 calibrado con 2014, 2,30 si se calibra con etiquetas inmaduras de 2018.</aside>
+  </section>
+
+  <section>
+<p class="kicker">Bloque 4 · Calibrar las probabilidades · Lo que vimos</p>
+    <h2>El O/E baja de 1,25 a 1,10 y el AUC no se mueve</h2>
+    <table>
+      <thead><tr><th>Puntajes</th><th>O/E</th><th>AUC</th><th>Brier</th><th>Valores distintos</th><th>Mínimo</th></tr></thead>
+      <tbody>
+        <tr><td>Modelo sin calibrar</td><td>1,25</td><td>0,648</td><td>0,1560</td><td>487.457</td><td>0,005</td></tr>
+        <tr><td>Isotónica</td><td>1,10</td><td>0,648</td><td>0,1547</td><td><strong>244</strong></td><td><strong>0,000</strong></td></tr>
+        <tr><td>Isotónica suavizada</td><td>1,10</td><td>0,648</td><td>0,1547</td><td>455.575</td><td>0,017</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><p>Calibrar mejora el número, no el orden. Y la calibración envejece: el O/E calibrado se mantiene entre <strong>1,07 y 1,12</strong> en los cinco trimestres de prueba, nunca llega a 1.</p></div>
+    <aside class="notes">Brier y log loss mejoran porque la probabilidad es más verdadera. La isotónica colapsa 487 mil puntajes en 244 valores y puede dar 0. Pregunta del notebook: ¿por qué el O/E no llega exactamente a 1? La tasa base siguió subiendo después de 2014 (18,4 % en la ventana de calibración, 20,2 % en la prueba). ¿Cada cuánto recalibrarías y qué señal te avisaría? Pista: bloque 7.</aside>
+  </section>
+
+  <section>
+<p class="kicker">Bloque 4 · Calibrar las probabilidades · Lo que vimos</p>
+    <h2>El error clásico: calibrar con etiquetas inmaduras</h2>
+    <div class="cols three">
+      <div class="card"><h3>Sin calibrar</h3><p class="lead"><strong>O/E 1,25</strong></p><p class="small muted">El modelo subestima el impago.</p></div>
+      <div class="card"><h3>Ventana madura</h3><p class="lead"><strong>O/E 1,10</strong></p><p class="small muted">2014, impago observado 18,4 %.</p></div>
+      <div class="card alt"><h3>Ventana inmadura</h3><p class="lead"><strong>O/E 2,30</strong></p><p class="small muted">2018 (segundo semestre), impago observado 7,4 %.</p></div>
+    </div>
+    <div class="callout"><p>Esos préstamos casi no han tenido tiempo de incumplir, así que parecen muy seguros. Calibrar con ellos baja todas las probabilidades y <strong>empeora el sesgo</strong> en vez de corregirlo.</p></div>
+    <aside class="notes">Es la censura del bloque 2 mordiendo otra vez, ahora al calibrar. Pregunta: ¿cómo sabrías, antes de calibrar, si una ventana ya tiene etiquetas maduras? Otras preguntas del notebook: ventaja y riesgo de la versión suavizada con solo 2.000 préstamos; una calibración global puede estar bien en promedio y mal en un subgrupo, ¿cómo lo revisarías con el bloque 5?</aside>
+  </section>
+
+  <!-- ===================== Block 5, 10:35-11:20 ===================== -->
+
+  <section>
+<div class="cover">
+      <p class="kicker">Bloque 5 · Auditoría de proxies</p>
+      <h2 class="hook">Nunca le dimos el atributo protegido.<br>¿Es suficiente?</h2>
+      <div class="rule"></div>
+      <p class="lead muted"><span class="badge">SINTÉTICO</span> <code>synth_group</code> (G1/G2) y <code>synth_age</code> son inventados. Ejercicio educativo, no es asesoría legal.</p>
+    </div>
+    <aside class="notes">10:35. Recoger respuestas sí/no y volver a ellas al final del bloque.</aside>
+  </section>
+
+  <section>
+<p class="kicker">Bloque 5 · Auditoría de proxies</p>
+    <h2>Dos pruebas distintas</h2>
+    <div class="cols">
+      <div class="card">
+        <h3>Fuga: ¿se puede reconstruir?</h3>
+        <p>Entrena un modelo que prediga el atributo protegido con las variables permitidas.</p>
+        <p>AUC 0,5 = no hay fuga.</p>
+      </div>
+      <div class="card alt">
+        <h3>Impacto: ¿cambia el resultado?</h3>
+        <p>Razón de impacto adverso: tasa de aprobación del grupo protegido ÷ la de los demás.</p>
+        <p>Se aprueba el 70 % de menor riesgo.</p>
+      </div>
+    </div>
+    <div class="callout"><p>La línea de <strong>0,80</strong> es una regla práctica de cribado, <strong>no</strong> un umbral legal para crédito.</p></div>
+    <aside class="notes">Un proxy es una variable permitida que carga información de una protegida: código postal, antigüedad laboral.</aside>
+  </section>
+
+  <section>
+<p class="kicker">Bloque 5 · Auditoría de proxies</p>
+    <h2>SHAP: en qué se apoya el modelo</h2>
+    <p>Para cada solicitud, cuánto <strong>sube o baja</strong> el riesgo cada variable (en log-odds). El promedio del valor absoluto da la importancia global.</p>
+    <div class="cols">
+      <div class="card"><h3>Sobre el modelo de crédito</h3><p>¿Qué mueve el puntaje?</p></div>
+      <div class="card alt"><h3>Sobre el modelo que reconstruye el grupo <span class="badge">SINTÉTICO</span></h3><p>¿Por dónde se filtra el atributo?</p></div>
+    </div>
+    <div class="callout"><p>SHAP describe <strong>al modelo</strong>, no las causas reales.</p></div>
+    <aside class="notes">Insistir en la diferencia entre explicar un modelo y explicar el mundo.</aside>
+  </section>
+
+  <section class="dense">
+    <p class="kicker">Bloque 5 · Auditoría de proxies</p>
+    <h2>SHAP: cómo se calcula</h2>
+    <p>Reparte la predicción entre las variables, con los <strong>valores de Shapley</strong> de la teoría de juegos.</p>
+    <div class="formula">φ<sub>i</sub> = Σ<sub>S ⊆ F∖{i}</sub> <span class="frac"><span>|S|! (|F| − |S| − 1)!</span><span>|F|!</span></span> [ v(S ∪ {i}) − v(S) ]</div>
+    <p class="small muted">F: todas las variables · S: un subconjunto sin <em>i</em> · v(S): predicción esperada conociendo solo S. En palabras: cuánto aporta <em>i</em> al sumarse, promediado sobre todos los órdenes posibles.</p>
+    <p class="small">Ejemplo ilustrativo (log-odds): base −1,6 + FICO 0,5 − propósito 0,2 = <strong>−1,3</strong>, o sea p ≈ 0,21.</p>
+    <h3 style="margin-top: 0.8em">¿Por qué importa en producción?</h3>
+    <ul>
+      <li>Explica <strong>una</strong> decisión, no solo el modelo en promedio.</li>
+      <li>Ayuda a auditar: muestra si el modelo se apoya en un proxy.</li>
+      <li>Ayuda a depurar: una variable con un peso inesperado merece revisión.</li>
+    </ul>
+    <aside class="notes">Calcularlo exacto probando todos los subconjuntos crece de forma exponencial; TreeSHAP lo hace de forma eficiente en modelos de árboles como LightGBM. Describe al modelo, no causas, y por sí solo no es un aviso legal de rechazo.</aside>
+  </section>
+
+  <section>
+<p class="kicker">Bloque 5 · Auditoría de proxies · Laboratorio</p>
+    <h2>Abre <code>05_compliance_audit</code></h2>
+    <p class="lead">Audita tres conjuntos de variables con atributos <span class="badge">SINTÉTICO</span>.</p>
+    <div class="cols">
+      <div class="card"><h3>Haz</h3><ol><li>Prueba de fuga y de impacto</li><li>SHAP en los dos modelos</li><li>Cambia <code>INCOME_LOGIT = -2.0</code> y luego <code>APPROVE_SHARE = 0.50</code></li></ol></div>
+      <div class="card alt"><h3>Discute</h3><p>¿Cuándo cae una variante por debajo de 0,80, y por qué quitar el código postal no lo arregla?</p></div>
+    </div>
+    <p class="small" style="margin-top: 1.2em"><a href="https://colab.research.google.com/github/contreras-juan/credit-drift-workshop/blob/main/notebooks/05_compliance_audit.ipynb">Abrir en Google Colab →</a></p>
+    <aside class="notes">Unos 35 minutos. Con -2.0 la razón del grupo queda en 0,86 (todas las variables) y 0,84 (sin geografía); al aprobar solo 50 %, 0,76 y 0,74.</aside>
+  </section>
+
+  <section>
+<p class="kicker">Bloque 5 · Auditoría de proxies · Lo que vimos <span class="badge">SINTÉTICO</span></p>
+    <h2>Quitar la geografía reduce la fuga, no la razón de aprobación</h2>
+    <table>
+      <thead><tr><th>Variables</th><th>AUC</th><th>Reconstruir G2</th><th>Reconstruir 62+</th><th>Razón G2/G1</th><th>Razón 62+/resto</th></tr></thead>
+      <tbody>
+        <tr><td>Todas</td><td>0,653</td><td><strong>0,80</strong></td><td><strong>0,89</strong></td><td>0,96</td><td>1,08</td></tr>
+        <tr><td>Sin geografía</td><td>0,653</td><td>0,58</td><td>0,89</td><td>0,95</td><td>1,08</td></tr>
+        <tr><td>Sin geografía, antigüedad ni vivienda</td><td>0,648</td><td>0,58</td><td>0,56</td><td>0,95</td><td>1,03</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><p><code>zip3</code> explica el <strong>58 %</strong> de la reconstrucción del grupo y solo el 12 % del modelo de crédito. Fuga e impacto son cosas distintas.</p></div>
+    <aside class="notes">La brecha de riesgo entre G2 y G1 viene sobre todo de revenue, una variable de suscripción legítima que se correlaciona con el grupo por construcción. Pregunta 8: zip3 pesa en SHAP pero quitarlo no empeora el AUC fuera de muestra.</aside>
+  </section>
+
+  <section>
+<p class="kicker">Bloque 5 · Auditoría de proxies</p>
+    <h2>La auditoría informa; la decisión es de personas</h2>
+    <ul>
+      <li>¿Qué variables son legítimas para decidir un crédito, y quién lo define?</li>
+      <li>El mismo modelo con otra tasa de aprobación puede dar otro veredicto. ¿De quién es esa política?</li>
+      <li>Quitar una variable tiene un costo. ¿Qué evidencia lo justifica?</li>
+    </ul>
+    <div class="callout"><p><strong>Ejercicio:</strong> escribe tres frases para un revisor de cumplimiento: qué quitaste, qué conservaste y cuál es tu evidencia.</p></div>
+    <p class="small muted" style="margin-top: 1.2em">Material educativo con datos sintéticos. <strong>No es asesoría legal</strong>.</p>
+    <aside class="notes">Pedir a dos o tres personas que lean sus frases. Volver a la votación del inicio del bloque.</aside>
+  </section>
+
+  <!-- ===================== Block 6, 11:20-11:38 ===================== -->
+
+  <section>
+<p class="kicker">Bloque 6 · Del notebook al servicio</p>
+    <h2>Un servicio es más que <code>model.predict</code></h2>
+    <div class="flow">
+      <div class="step">Solicitud</div><div class="arrow">→</div>
+      <div class="step">Contrato de entrada</div><div class="arrow">→</div>
+      <div class="step">Mismas variables que en entrenamiento</div><div class="arrow">→</div>
+      <div class="step">Modelo con versión</div><div class="arrow">→</div>
+      <div class="step">Respuesta</div>
+    </div>
+    <div class="cols" style="margin-top: 1.2em">
+      <div class="card"><h3>Registro de predicciones</h3><p>Entrada, puntaje, versión y <code>request_id</code>. Sin él no hay nada que monitorear ni auditar.</p></div>
+      <div class="card alt"><h3>Sin geografía</h3><p>La auditoría mostró que no aporta precisión y funciona como proxy.</p></div>
+    </div>
+    <aside class="notes">11:20. Preguntar: ¿qué pasa si entrenamiento y servicio calculan las variables con copias distintas del código?</aside>
+  </section>
+
+  <section>
+<p class="kicker">Bloque 6 · Del notebook al servicio · Laboratorio</p>
+    <h2>Abre <code>06_serving_api</code></h2>
+    <p class="lead">Sirve el modelo, mándale errores y mira cuáles atrapa.</p>
+    <div class="cols">
+      <div class="card"><h3>Haz</h3><ol><li>Entrena y guarda un modelo versionado</li><li>Llama a <code>/predict</code> con datos malos</li><li>Pide la explicación en <code>/explain</code></li></ol></div>
+      <div class="card alt"><h3>Discute</h3><p>Si todas las respuestas son <code>200</code>, ¿quién se entera del error, y cuándo?</p></div>
+    </div>
+    <p class="small" style="margin-top: 1.2em"><a href="https://colab.research.google.com/github/contreras-juan/credit-drift-workshop/blob/main/notebooks/06_serving_api.ipynb">Abrir en Google Colab →</a></p>
+    <aside class="notes">Unos 12 minutos. Usa el cliente de pruebas de FastAPI: no hacen falta puertos.</aside>
+  </section>
+
+  <section>
+<p class="kicker">Bloque 6 · Del notebook al servicio · Lo que vimos</p>
+    <h2>El contrato atrapa lo imposible, no lo equivocado</h2>
+    <table>
+      <thead><tr><th>Solicitud</th><th>Respuesta</th><th>p(impago)</th></tr></thead>
+      <tbody>
+        <tr><td>FICO 9000, ingreso negativo o campo desconocido</td><td><code>422</code> rechazada</td><td>—</td></tr>
+        <tr><td>Correcta</td><td><code>200</code></td><td>0,120</td></tr>
+        <tr><td>Ingreso <strong>mensual</strong> en vez de anual</td><td><code>200</code></td><td><strong>0,197</strong></td></tr>
+        <tr><td>Deuda/ingreso como fracción</td><td><code>200</code></td><td><strong>0,147</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><p>Dos respuestas equivocadas, ningún error.</p></div>
+    <aside class="notes">¿Reglas más estrictas en el contrato? ¿Qué clientes legítimos se rechazarían? La explicación de /explain no es un aviso legal de rechazo.</aside>
+  </section>
+
+  <!-- ===================== Block 7, 11:38-11:52 ===================== -->
+
+  <section>
+<p class="kicker">Bloque 7 · Monitorear el servicio</p>
+    <h2>¿Cuándo te enteras?</h2>
+    <div class="cols three">
+      <div class="card"><h3>El mismo día</h3><p>PSI sobre las entradas registradas.</p></div>
+      <div class="card"><h3>Meses después</h3><p>Señales intermedias, como la mora temprana.</p><p class="small muted">No incluidas en el laboratorio.</p></div>
+      <div class="card alt"><h3>Años después</h3><p>AUC y O/E con etiquetas maduras (<code>POST /outcomes</code>).</p></div>
+    </div>
+    <div class="callout"><p>Umbrales del laboratorio, elegidos para enseñar: PSI 0,10 / 0,25 · O/E entre 0,80 y 1,25 · caída de AUC de 0,05.</p></div>
+    <aside class="notes">11:38. Conectar con el bloque 2: la etiqueta de un préstamo a 36 meses tarda.</aside>
+  </section>
+
+  <section>
+<p class="kicker">Bloque 7 · Monitorear el servicio · Laboratorio</p>
+    <h2>Abre <code>07_production_monitoring</code></h2>
+    <p class="lead">Manda tres tandas de tráfico, dos de ellas <span class="badge">SINTÉTICO</span>, y revisa las alertas.</p>
+    <div class="cols">
+      <div class="card"><h3>Haz</h3><ol><li><code>healthy</code>: solicitudes reales de 2015</li><li><code>unit_bug</code>: ingreso mensual</li><li><code>synthetic_drift</code>: entradas y relación cambian</li></ol></div>
+      <div class="card alt"><h3>Discute</h3><p>¿Qué escenario detecta cada control? ¿Alguno pasa ambos?</p></div>
+    </div>
+    <p class="small" style="margin-top: 1.2em"><a href="https://colab.research.google.com/github/contreras-juan/credit-drift-workshop/blob/main/notebooks/07_production_monitoring.ipynb">Abrir en Google Colab →</a></p>
+    <aside class="notes">Unos 8 minutos.</aside>
+  </section>
+
+  <section>
+<p class="kicker">Bloque 7 · Monitorear el servicio · Lo que vimos <span class="badge">SINTÉTICO</span></p>
+    <h2>Cada control ve una parte del daño</h2>
+    <table>
+      <thead><tr><th>Tráfico</th><th>Entradas (el mismo día)</th><th>O/E</th><th>AUC (base 0,651)</th><th>Resultado</th></tr></thead>
+      <tbody>
+        <tr><td><code>healthy</code></td><td>estables</td><td>1,13</td><td>0,66</td><td>ok</td></tr>
+        <tr><td><code>unit_bug</code></td><td><code>revenue</code> PSI <strong>7,60</strong></td><td><strong>0,67</strong></td><td><strong>0,59</strong></td><td><strong>ALERTA</strong></td></tr>
+        <tr><td><code>synthetic_drift</code></td><td><code>dti_n</code> PSI <strong>0,34</strong></td><td>1,16</td><td><strong>0,60</strong></td><td><strong>ALERTA</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><p>En <code>synthetic_drift</code>, PSI avisa del DTI, pero O/E queda dentro del rango: entre los resultados, solo el AUC muestra el daño, y llega años después.</p></div>
+    <aside class="notes">La alerta de AUC supera el umbral por muy poco: cambiar el umbral cambia el veredicto. Pedir el procedimiento: quién recibe la alerta, qué revisa primero y cuándo se vuelve a la versión anterior.</aside>
+  </section>
+
+  <!-- ===================== Closing, 11:52-12:00 ===================== -->
+
+  <section>
+<p class="kicker">Cierre</p>
+    <h2>Seis ideas para llevarse</h2>
+    <ol class="lead">
+      <li>Evalúa como vas a usar el modelo: por tiempo y por periodo.</li>
+      <li>Antes de culpar al modelo, revisa las etiquetas.</li>
+      <li>Vigilar las entradas es necesario, pero no suficiente.</li>
+      <li>Un AUC estable no prueba que las probabilidades sean ciertas: calibra con una ventana madura.</li>
+      <li>Quitar un atributo no elimina su influencia: mide fuga e impacto.</li>
+      <li>Sin errores no significa sin fallas: registra, monitorea y asigna responsables.</li>
+    </ol>
+    <aside class="notes">11:52. Volver a la apuesta del bloque 1.</aside>
+  </section>
+
+  <section>
+<p class="kicker">Cierre</p>
+    <h2>Lo que este taller aún no resuelve</h2>
+    <div class="cols">
+      <div class="card"><h3>Ingeniería</h3><ul><li>Autenticación y límites de uso</li><li>Despliegue y vuelta atrás</li><li>Privacidad y retención del registro</li><li>Alertas que lleguen a alguien</li></ul></div>
+      <div class="card alt"><h3>Decisiones</h3><ul><li>Cuándo reentrenar y quién aprueba</li><li>Qué señales tempranas usar</li><li>Qué variables son aceptables</li><li>Cómo responder a quien fue rechazado</li></ul></div>
+    </div>
+    <aside class="notes">Elegir una y preguntar cómo la resolverían.</aside>
+  </section>
+
+  <section>
+<p class="kicker">Gracias</p>
+    <h2>¿Preguntas?</h2>
+    <div class="cols" style="margin-top: 1em">
+      <div class="qr"><img src="assets/qr-linkedin.svg" alt="Código QR al perfil de LinkedIn"><p>Conectemos<br><a href="https://www.linkedin.com/in/juanf-contreras/">linkedin.com/in/juanf-contreras</a></p></div>
+      <div class="qr"><img src="assets/qr-repo.svg" alt="Código QR al repositorio del taller"><p>Material del taller<br><a href="https://github.com/contreras-juan/credit-drift-workshop/tree/main">github.com/contreras-juan/credit-drift-workshop</a></p></div>
+    </div>
+    <aside class="notes">Dejar esta diapositiva mientras salen.</aside>
+  </section>
+
+</div>
+</div>
+
+<script src="vendor/reveal/reveal.js"></script>
+<script src="vendor/reveal/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    margin: 0.04,
+    center: false,
+    hash: true,
+    slideNumber: "c/t",
+    transition: "none",
+    pdfMaxPagesPerSlide: 1,
+    plugins: [RevealNotes],
+  });
+</script>
+</body>
+</html>
