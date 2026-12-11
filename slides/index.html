@@ -256,7 +256,7 @@
     <aside class="notes">Los umbrales de PSI son una regla práctica, no una ley.</aside>
   </section>
 
-  <section>
+  <section class="dense">
     <p class="kicker">Bloque 3 · Lo que el monitoreo ve y lo que no</p>
     <h2>PSI: Population Stability Index</h2>
     <p>Un número que mide <strong>cuánto cambió la distribución</strong> de una variable entre el entrenamiento y hoy.</p>
@@ -345,6 +345,22 @@
     </div>
     <div class="callout"><p>SHAP describe <strong>al modelo</strong>, no las causas reales.</p></div>
     <aside class="notes">Insistir en la diferencia entre explicar un modelo y explicar el mundo.</aside>
+  </section>
+
+  <section class="dense">
+    <p class="kicker">Bloque 4 · Auditoría de proxies</p>
+    <h2>SHAP: cómo se calcula</h2>
+    <p>Reparte la predicción entre las variables, con los <strong>valores de Shapley</strong> de la teoría de juegos.</p>
+    <div class="formula">φ<sub>i</sub> = Σ<sub>S ⊆ F∖{i}</sub> <span class="frac"><span>|S|! (|F| − |S| − 1)!</span><span>|F|!</span></span> [ v(S ∪ {i}) − v(S) ]</div>
+    <p class="small muted">F: todas las variables · S: un subconjunto sin <em>i</em> · v(S): predicción esperada conociendo solo S. En palabras: cuánto aporta <em>i</em> al sumarse, promediado sobre todos los órdenes posibles.</p>
+    <p class="small">Ejemplo ilustrativo (log-odds): base −1,6 + FICO 0,5 − propósito 0,2 = <strong>−1,3</strong>, o sea p ≈ 0,21.</p>
+    <h3 style="margin-top: 0.8em">¿Por qué importa en producción?</h3>
+    <ul>
+      <li>Explica <strong>una</strong> decisión, no solo el modelo en promedio.</li>
+      <li>Ayuda a auditar: muestra si el modelo se apoya en un proxy.</li>
+      <li>Ayuda a depurar: una variable con un peso inesperado merece revisión.</li>
+    </ul>
+    <aside class="notes">Calcularlo exacto probando todos los subconjuntos crece de forma exponencial; TreeSHAP lo hace de forma eficiente en modelos de árboles como LightGBM. Describe al modelo, no causas, y por sí solo no es un aviso legal de rechazo.</aside>
   </section>
 
   <section>
