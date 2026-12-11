@@ -61,6 +61,11 @@ class LGBM:
     def predict_proba(self, df):
         return self.model.predict_proba(self._x(df))
 
+    def contributions(self, df) -> pd.DataFrame:
+        """Per-feature contributions to the log-odds (tree SHAP values), plus the `base` value."""
+        values = self.model.booster_.predict(self._x(df), pred_contrib=True)
+        return pd.DataFrame(values, columns=self.numeric + self.categorical + ["base"], index=df.index)
+
 
 def _fit_predict(name, train, test, numeric, categorical):
     m = make_logreg(numeric, categorical) if name == "logreg" else LGBM(numeric, categorical)

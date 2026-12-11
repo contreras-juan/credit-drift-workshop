@@ -17,7 +17,8 @@ MAX_AUC_DROP = 0.05
 
 def read_log(path: Path) -> pd.DataFrame:
     rows = [json.loads(line) for line in Path(path).read_text().splitlines()]
-    return D.add_features(pd.DataFrame([{**r["input"], "score": r["score"]} for r in rows]))
+    keys = ("request_id", "model_version", "score")
+    return D.add_features(pd.DataFrame([{**r["input"], **{k: r.get(k) for k in keys}} for r in rows]))  # .get: older logs lack request_id
 
 
 def input_report(reference: pd.DataFrame, current: pd.DataFrame) -> pd.DataFrame:

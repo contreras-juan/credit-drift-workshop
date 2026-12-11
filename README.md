@@ -33,7 +33,17 @@ Kaggle requires a login, so this step is manual: download `archive.zip` from
 ```bash
 make model serve    # then open http://localhost:8000/docs
 ```
-Predictions are logged to `artifacts/` (git-ignored); `monitoring.py` reads that log. Workshop demo only: no authentication.
+| Endpoint | Purpose |
+|---|---|
+| `GET /health` | liveness and model version |
+| `GET /model` | training window, features, base rate, baseline AUC |
+| `POST /predict` | score one application, returns a `request_id` |
+| `POST /predict/batch` | score up to 1000 applications |
+| `POST /explain` | per-feature contributions (describes the model; not a legal adverse action notice) |
+| `POST /outcomes` | report what happened later: `{"outcomes": [{"request_id": "...", "default": 0}]}` |
+| `GET /monitoring` | PSI on logged inputs; calibration and AUC once 200+ outcomes arrive |
+
+Predictions and outcomes are logged to `artifacts/` (git-ignored). Re-run `make model` after pulling changes. Workshop demo only: no authentication, no rate limiting.
 
 ## Layout
 ```
