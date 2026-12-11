@@ -1,5 +1,8 @@
 .PHONY: setup data baseline censoring synthetic compliance test clean
 
+# scripts only save figures; notebooks keep inline plots
+export MPLBACKEND = Agg
+
 setup:  ## Install dependencies and download data
 	uv sync
 	uv run python scripts/download_data.py

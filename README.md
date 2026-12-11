@@ -34,5 +34,7 @@ Kaggle requires a login, so this step is manual: download `archive.zip` from
 scripts/download_data.py   download + checksum
 src/beyond_the_notebook/   data.py (split, features) · baseline.py · drift.py (PSI)
 notebooks/                 thin wrapper for Colab
+solutions/                 reference solutions, one notebook per workshop block
+docs/                      agenda, learning objectives, lab notes, open questions
 tests/                     unit tests (PSI, synthetic injection)
 ```

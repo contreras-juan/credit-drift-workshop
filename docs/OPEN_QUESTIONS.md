@@ -12,3 +12,10 @@
 1. ~~Which drift direction?~~ Decided: option 4 (real censoring finding + labeled synthetic drift). Implemented in `censoring.py` and `synthetic.py`.
 2. ~~Is the 2016Q2+ calibration jump real or label censoring?~~ Checked on the original Kaggle file (`data/raw/lc_original/`): strong evidence of right-censoring (36-month default rate 0.161 -> 0.224 between 2016Q1 and 2016Q2, exactly when issue+36 months crosses the data cut-off of ~2019Q1; 60-month rate flat; resolved share 84% -> 64%). REPORT.md updated (section 1b).
 3. ~~Synthetic protected attributes?~~ Done (`synthetic_protected.py`, `compliance.py`). Decided: neutral defaults; students move `--income-logit` / `--zip-beta` (lab in `docs/EXERCISE_compliance.md`).
+
+## Student material (point 2)
+- Assumption: student notebooks use only the Zenodo data; block 2 reads a committed aggregate (`notebooks/assets/censoring_36m.csv`, no loan-level rows), so no Kaggle login is needed.
+- Assumption: notebooks sample the training set (100-150 k) to stay fast; numbers differ slightly from REPORT.md.
+- `ipykernel` added to dev dependencies so notebooks run in the devcontainer without extra installs.
+- Open: `solutions/` is in the same repo students clone. Keep it, or move it to a private branch before the session?
+- Open: Colab notebooks clone `feature/baseline-drift-compliance`; change `BRANCH` after merging to `main`.
