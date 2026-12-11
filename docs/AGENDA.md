@@ -7,22 +7,22 @@
 1. Evaluate a model with a temporal split and report metrics per period.
 2. Check whether labels are mature before interpreting a performance change.
 3. Explain what input monitoring (PSI) detects and what only outcome monitoring detects.
-4. Test for proxy discrimination and separate information *leakage* from adverse *impact*.
+4. Test for proxy discrimination, use SHAP to see where a protected attribute leaks, and separate information *leakage* from adverse *impact*.
 5. Name what still has to exist between a notebook and a production system.
 
 ## Schedule
 
-| min | block | material | status |
+| time | block | material | status |
 |---|---|---|---|
-| 0:00–0:20 | Why models fail silently; the case study; setup check | slides | to do |
-| 0:20–1:00 | **1. Evaluate the way the model will be used** | `01_temporal_baseline` | notebook ready |
-| 1:00–1:35 | **2. Drift, or labels not ready?** | `02_label_censoring` | notebook ready |
-| 1:35–2:15 | **3. What monitoring can and cannot see** (synthetic drift) | `03_drift_monitoring` | notebook ready |
-| 2:15–2:30 | Break | | |
-| 2:30–3:15 | **4. Proxy discrimination audit** (synthetic attributes) | `04_compliance_audit` | notebook ready |
-| 3:15–3:35 | **5. From notebook to service** | `05_serving_api` | notebook ready |
-| 3:35–3:50 | **6. Monitoring the service** (synthetic scenarios) | `06_production_monitoring` | notebook ready |
-| 3:50–4:00 | Wrap-up and questions | slides | to do |
+| 8:00–8:15 | Why models fail silently; the case study; setup check | slides | to do |
+| 8:15–8:55 | **1. Evaluate the way the model will be used** | `01_temporal_baseline` | notebook ready |
+| 8:55–9:30 | **2. Drift, or labels not ready?** | `02_label_censoring` | notebook ready |
+| 9:30–10:05 | **3. What monitoring can and cannot see** (synthetic drift) | `03_drift_monitoring` | notebook ready |
+| 10:05–10:20 | Break | | |
+| 10:20–11:15 | **4. Proxy discrimination audit, with SHAP** (synthetic attributes) | `04_compliance_audit` | notebook ready |
+| 11:15–11:35 | **5. From notebook to service** | `05_serving_api` | notebook ready |
+| 11:35–11:50 | **6. Monitoring the service** (synthetic scenarios) | `06_production_monitoring` | notebook ready |
+| 11:50–12:00 | Wrap-up and questions | slides | to do |
 
 ## Block questions (the hook for each)
 1. "Your notebook says 0.66. What will production say?"
