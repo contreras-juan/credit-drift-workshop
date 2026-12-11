@@ -72,3 +72,6 @@
 
 /* reveal.js drops slide padding in ?print-pdf mode; restore it. */
 html.reveal-print .reveal .slides .pdf-page > section { box-sizing: border-box !important; padding: 40px 56px !important; }
+
+.reveal .formula { font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-size: 1.35em; text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 0 0 0.5em; }
+.reveal sub { vertical-align: sub; font-size: 0.65em; line-height: 0; }

@@ -257,6 +257,22 @@
   </section>
 
   <section>
+    <p class="kicker">Bloque 3 · Lo que el monitoreo ve y lo que no</p>
+    <h2>PSI: Population Stability Index</h2>
+    <p>Un número que mide <strong>cuánto cambió la distribución</strong> de una variable entre el entrenamiento y hoy.</p>
+    <div class="formula">PSI = Σ<sub>i</sub> (a<sub>i</sub> − e<sub>i</sub>) · ln(a<sub>i</sub> / e<sub>i</sub>)</div>
+    <p class="small muted">e<sub>i</sub>: proporción en el tramo <em>i</em> al entrenar (esperada) · a<sub>i</sub>: proporción hoy (actual). Tramos: deciles del entrenamiento o categorías.</p>
+    <p class="small">Ejemplo: un tramo pasa de 10 % a 20 % y aporta (0,20 − 0,10) · ln 2 ≈ <strong>0,07</strong>. El PSI suma todos los tramos.</p>
+    <h3 style="margin-top: 0.8em">¿Por qué importa en producción?</h3>
+    <ul>
+      <li>No necesita etiquetas: se calcula el mismo día.</li>
+      <li>Avisa cuando el modelo recibe datos distintos a los que aprendió: otra población o un error de integración.</li>
+      <li>Señala <strong>qué variable</strong> revisar primero.</li>
+    </ul>
+    <aside class="notes">Cada término es positivo o cero, así que los cambios no se cancelan. Los tramos vacíos se reemplazan por 0,0001 para evitar log(0); los valores faltantes tienen su propio tramo. Un PSI alto pide investigar, no reentrenar de inmediato.</aside>
+  </section>
+
+  <section>
 <p class="kicker">Bloque 3 · Lo que el monitoreo ve y lo que no · Laboratorio</p>
     <h2>Abre <code>03_drift_monitoring</code></h2>
     <p class="lead">Inyecta drift <span class="badge">SINTÉTICO</span> y mira qué control lo detecta.</p>
