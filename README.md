@@ -15,7 +15,7 @@ make setup baseline
 ```
 
 - **Devcontainer:** open the folder in VS Code → "Reopen in Container" (runs `make setup`), then `make baseline`.
-- **Colab:** clone the repo, open `notebooks/01_baseline.ipynb`, run all.
+- **Colab:** clone the repo, open any notebook in `notebooks/` and run all.
 - **No network?** `scripts/download_data.py` fails loudly and tells you which file to place at `data/raw/LC_loans_granting_model_dataset.csv` (md5 is checked).
 
 Outputs: `reports/auc_by_quarter.csv`, `reports/psi.csv`, `reports/summary.json`, `reports/figures/*.png`. Findings: [REPORT.md](REPORT.md).
@@ -33,8 +33,7 @@ Kaggle requires a login, so this step is manual: download `archive.zip` from
 ```
 scripts/download_data.py   download + checksum
 src/beyond_the_notebook/   data.py (split, features) · baseline.py · drift.py (PSI)
-notebooks/                 thin wrapper for Colab
-solutions/                 reference solutions, one notebook per workshop block
+notebooks/                 one solved notebook per workshop block (explanations in Spanish)
 docs/                      agenda, learning objectives, lab notes, open questions
 tests/                     unit tests (PSI, synthetic injection)
 ```

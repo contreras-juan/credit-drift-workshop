@@ -18,7 +18,7 @@ Run the baseline audit: `make compliance`. Output: `reports/compliance_synthetic
 7. **Argue it.** For one variant, write three sentences a compliance reviewer would accept: what you removed, what you kept, and the evidence.
 
 ## Instructor notes
-- The notebook lab (`solutions/04_compliance_audit.ipynb`, Zenodo data, 100 k training sample) gives different numbers from the CLI run: defaults `air_group` ≈ 0.96 (full) / 0.95 (no geo); `INCOME_LOGIT=-2.0` alone ≈ 0.86 / 0.84, which does **not** cross 0.80; adding `APPROVE_SHARE=0.5` gives ≈ 0.76 / 0.74.
+- The notebook lab (`notebooks/04_compliance_audit.ipynb`, Zenodo data, 100 k training sample) gives different numbers from the CLI run: defaults `air_group` ≈ 0.96 (full) / 0.95 (no geo); `INCOME_LOGIT=-2.0` alone ≈ 0.86 / 0.84, which does **not** cross 0.80; adding `APPROVE_SHARE=0.5` gives ≈ 0.76 / 0.74.
 - CLI reference points (original file, test = 2015, 36-month matured loans): defaults give `air_group` ≈ 0.92 for all variants; `--income-logit -2.0` gives ≈ 0.76 (full), 0.74 (no geo), 0.74 (no geo, tenure, home ownership).
 - The point of Q4: once the disparity flows through a legitimate underwriting feature (income), removing the obvious proxy (ZIP) lowers *leakage* but not *impact*. That needs a policy decision, not a feature-drop.
 - Real default labels are untouched; group has no causal effect on default by construction.

@@ -6,7 +6,6 @@
 - Split: train 2012-01..2014-12, test 2015-01..2018-12, quarterly. Window choice is mine, not tuned.
 - Random-split AUCs appear in REPORT.md only as a *reference* to show the notebook-vs-temporal gap, never as an evaluation.
 - `REPORT.md` is at the repo root, as the task requested (CLAUDE.md lists `docs/`).
-- Notebook `notebooks/01_baseline.ipynb` was written but not executed end-to-end (no Jupyter here); the underlying `make baseline` was.
 
 ## Open questions
 1. ~~Which drift direction?~~ Decided: option 4 (real censoring finding + labeled synthetic drift). Implemented in `censoring.py` and `synthetic.py`.
@@ -17,5 +16,7 @@
 - Assumption: student notebooks use only the Zenodo data; block 2 reads a committed aggregate (`notebooks/assets/censoring_36m.csv`, no loan-level rows), so no Kaggle login is needed.
 - Assumption: notebooks sample the training set (100-150 k) to stay fast; numbers differ slightly from REPORT.md.
 - `ipykernel` added to dev dependencies so notebooks run in the devcontainer without extra installs.
-- Open: `solutions/` is in the same repo students clone. Keep it, or move it to a private branch before the session?
 - Open: Colab notebooks clone `feature/baseline-drift-compliance`; change `BRANCH` after merging to `main`.
+- Decided: `notebooks/` holds the solved notebooks (markdown in Spanish); no `solutions/` folder. `01_baseline.ipynb` was removed as superseded.
+- Open: should exercises with TODOs still be derived, and where would they live? (CLAUDE.md still describes `solutions/`.)
+- Open: notebooks have not been run on Colab.

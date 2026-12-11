@@ -15,11 +15,11 @@
 | min | block | material | status |
 |---|---|---|---|
 | 0:00–0:20 | Why models fail silently; the case study; setup check | slides | to do |
-| 0:20–1:00 | **1. Evaluate the way the model will be used** | `01_temporal_baseline` | solution ready |
-| 1:00–1:35 | **2. Drift, or labels not ready?** | `02_label_censoring` | solution ready |
-| 1:35–2:15 | **3. What monitoring can and cannot see** (synthetic drift) | `03_drift_monitoring` | solution ready |
+| 0:20–1:00 | **1. Evaluate the way the model will be used** | `01_temporal_baseline` | notebook ready |
+| 1:00–1:35 | **2. Drift, or labels not ready?** | `02_label_censoring` | notebook ready |
+| 1:35–2:15 | **3. What monitoring can and cannot see** (synthetic drift) | `03_drift_monitoring` | notebook ready |
 | 2:15–2:30 | Break | | |
-| 2:30–3:15 | **4. Proxy discrimination audit** (synthetic attributes) | `04_compliance_audit` | solution ready |
+| 2:30–3:15 | **4. Proxy discrimination audit** (synthetic attributes) | `04_compliance_audit` | notebook ready |
 | 3:15–3:50 | **5. Serving, monitoring in production, LLM-assisted evaluation** | not built | to do |
 | 3:50–4:00 | Wrap-up and questions | slides | to do |
 
