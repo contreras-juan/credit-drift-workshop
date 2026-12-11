@@ -336,6 +336,39 @@
     <aside class="notes">La cuenta de dinero es una simplificación pedagógica: probabilidad por monto, sin recuperaciones. Calibrar es un mapa monótono: no cambia el orden, corrige el nivel. Isotónica = función escalonada; la versión suavizada de calibre quita los escalones.</aside>
   </section>
 
+  <section class="dense">
+<p class="kicker">Bloque 4 · Calibrar las probabilidades</p>
+    <h2>Calibrar es aprender un mapa monótono</h2>
+    <p>Del <strong>puntaje del modelo</strong> a la <strong>frecuencia real de impago</strong>, usando datos con etiqueta que el modelo no vio.</p>
+    <div class="cols">
+      <div class="card"><h3>Qué hace</h3><p>Corrige el nivel (el O/E) y <strong>no cambia el orden</strong>: el AUC se mantiene.</p></div>
+      <div class="card alt"><h3>Qué no hace</h3><p>No arregla un modelo que dejó de separar bien (eso se resuelve reentrenando) ni reemplaza el monitoreo: una calibración también envejece.</p></div>
+    </div>
+    <h3 style="margin-top: 0.8em">Dos formas de ajustar el mapa</h3>
+    <ul>
+      <li><strong>Isotónica:</strong> una función escalonada que no supone ninguna forma. Junta muchos puntajes en el mismo valor y puede devolver 0.</li>
+      <li><strong>Isotónica suavizada:</strong> la misma idea con una curva continua, sin escalones.</li>
+    </ul>
+    <aside class="notes">Analogía del pronóstico del clima: ordenar los días del más al menos lluvioso (discriminación) es distinto de que el "70 %" signifique que llovió 7 de cada 10 veces (calibración). La alternativa clásica es la sigmoide de Platt, que impone una curva en S. La versión suavizada usa SmoothedIsotonicRegression del paquete calibre.</aside>
+  </section>
+
+  <section>
+<p class="kicker">Bloque 4 · Calibrar las probabilidades</p>
+    <h2>La ventana de calibración importa</h2>
+    <div class="flow">
+      <div class="step">Entrenamiento<br><span class="small muted">2012–2013</span></div><div class="arrow">→</div>
+      <div class="step">Calibración<br><span class="small muted">2014</span></div><div class="arrow">→</div>
+      <div class="step">Prueba<br><span class="small muted">2015 a 2016Q1</span></div>
+    </div>
+    <ol>
+      <li><strong>Propia:</strong> distinta del entrenamiento y de la prueba. Calibrar con la prueba destruye tu holdout.</li>
+      <li><strong>Reciente:</strong> describe el mundo más cercano al uso.</li>
+      <li><strong>Madura:</strong> solo cohortes con etiquetas completas (bloque 2).</li>
+      <li><strong>Temporal:</strong> después del entrenamiento y antes de la prueba.</li>
+    </ol>
+    <aside class="notes">Matiz honesto del notebook: 2014 es razonablemente madura, pero los préstamos a 60 meses originados ese año pueden tener etiquetas incompletas en este archivo. Madura es una cuestión de grado.</aside>
+  </section>
+
   <section>
 <p class="kicker">Bloque 4 · Calibrar las probabilidades · Laboratorio</p>
     <h2>Abre <code>04_calibration</code></h2>
@@ -346,6 +379,33 @@
     </div>
     <p class="small" style="margin-top: 1.2em"><a href="https://colab.research.google.com/github/contreras-juan/credit-drift-workshop/blob/feature/baseline-drift-compliance/notebooks/04_calibration.ipynb">Abrir en Google Colab →</a></p>
     <aside class="notes">Unos 15 minutos. Resultados: O/E 1,25 sin calibrar, 1,10 calibrado con 2014, 2,30 si se calibra con etiquetas inmaduras de 2018.</aside>
+  </section>
+
+  <section>
+<p class="kicker">Bloque 4 · Calibrar las probabilidades · Lo que vimos</p>
+    <h2>El O/E baja de 1,25 a 1,10 y el AUC no se mueve</h2>
+    <table>
+      <thead><tr><th>Puntajes</th><th>O/E</th><th>AUC</th><th>Brier</th><th>Valores distintos</th><th>Mínimo</th></tr></thead>
+      <tbody>
+        <tr><td>Modelo sin calibrar</td><td>1,25</td><td>0,648</td><td>0,1560</td><td>487.457</td><td>0,005</td></tr>
+        <tr><td>Isotónica</td><td>1,10</td><td>0,648</td><td>0,1547</td><td><strong>244</strong></td><td><strong>0,000</strong></td></tr>
+        <tr><td>Isotónica suavizada</td><td>1,10</td><td>0,648</td><td>0,1547</td><td>455.575</td><td>0,017</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><p>Calibrar mejora el número, no el orden. Y la calibración envejece: el O/E calibrado se mantiene entre <strong>1,07 y 1,12</strong> en los cinco trimestres de prueba, nunca llega a 1.</p></div>
+    <aside class="notes">Brier y log loss mejoran porque la probabilidad es más verdadera. La isotónica colapsa 487 mil puntajes en 244 valores y puede dar 0. Pregunta del notebook: ¿por qué el O/E no llega exactamente a 1? La tasa base siguió subiendo después de 2014 (18,4 % en la ventana de calibración, 20,2 % en la prueba). ¿Cada cuánto recalibrarías y qué señal te avisaría? Pista: bloque 7.</aside>
+  </section>
+
+  <section>
+<p class="kicker">Bloque 4 · Calibrar las probabilidades · Lo que vimos</p>
+    <h2>El error clásico: calibrar con etiquetas inmaduras</h2>
+    <div class="cols three">
+      <div class="card"><h3>Sin calibrar</h3><p class="lead"><strong>O/E 1,25</strong></p><p class="small muted">El modelo subestima el impago.</p></div>
+      <div class="card"><h3>Ventana madura</h3><p class="lead"><strong>O/E 1,10</strong></p><p class="small muted">2014, impago observado 18,4 %.</p></div>
+      <div class="card alt"><h3>Ventana inmadura</h3><p class="lead"><strong>O/E 2,30</strong></p><p class="small muted">2018 (segundo semestre), impago observado 7,4 %.</p></div>
+    </div>
+    <div class="callout"><p>Esos préstamos casi no han tenido tiempo de incumplir, así que parecen muy seguros. Calibrar con ellos baja todas las probabilidades y <strong>empeora el sesgo</strong> en vez de corregirlo.</p></div>
+    <aside class="notes">Es la censura del bloque 2 mordiendo otra vez, ahora al calibrar. Pregunta: ¿cómo sabrías, antes de calibrar, si una ventana ya tiene etiquetas maduras? Otras preguntas del notebook: ventaja y riesgo de la versión suavizada con solo 2.000 préstamos; una calibración global puede estar bien en promedio y mal en un subgrupo, ¿cómo lo revisarías con el bloque 5?</aside>
   </section>
 
   <!-- ===================== Block 5, 10:35-11:20 ===================== -->
@@ -539,11 +599,12 @@
 
   <section>
 <p class="kicker">Cierre</p>
-    <h2>Cinco ideas para llevarse</h2>
+    <h2>Seis ideas para llevarse</h2>
     <ol class="lead">
       <li>Evalúa como vas a usar el modelo: por tiempo y por periodo.</li>
       <li>Antes de culpar al modelo, revisa las etiquetas.</li>
       <li>Vigilar las entradas es necesario, pero no suficiente.</li>
+      <li>Un AUC estable no prueba que las probabilidades sean ciertas: calibra con una ventana madura.</li>
       <li>Quitar un atributo no elimina su influencia: mide fuga e impacto.</li>
       <li>Sin errores no significa sin fallas: registra, monitorea y asigna responsables.</li>
     </ol>

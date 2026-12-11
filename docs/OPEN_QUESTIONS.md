@@ -28,7 +28,7 @@
 - Decided: the author approved publishing `slides/assets/foto.jpg` in the public repo.
 - Open: QR code and Colab links point to the feature branch; change them after merging to `main` (see `slides/README.md`).
 - Open: result numbers on the slides are copied by hand from the saved notebook outputs.
-- Open: rehearse with the deck; 36 slides have not been timed.
+- Open: rehearse with the deck; 43 slides have not been timed.
 
 ## Blocks 5-7
 - Added `fastapi`, `uvicorn`, `httpx2` (pinned). Served model drops geography, following the audit.
