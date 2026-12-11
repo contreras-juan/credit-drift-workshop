@@ -20,7 +20,7 @@ BLUE, ORANGE, INK = "#1f5fbf", "#b8430f", "#111827"
 # Change the branch here (and in slides/index.html) after merging to main.
 QR_CODES = {
     "qr-linkedin.svg": "https://www.linkedin.com/in/juanf-contreras/",
-    "qr-repo.svg": "https://github.com/contreras-juan/credit-drift-workshop/tree/feature/baseline-drift-compliance",
+    "qr-repo.svg": "https://github.com/contreras-juan/credit-drift-workshop/tree/main",
 }
 
 plt.rcParams.update({

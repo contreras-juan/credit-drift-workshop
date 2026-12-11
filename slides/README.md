@@ -30,6 +30,5 @@ uv run --with segno==1.6.6 python scripts/make_slide_assets.py
 - **Result numbers** are typed into `index.html` from the saved notebook outputs. Re-check them if a notebook,
   its seed or its parameters change.
 - **Charts** in blocks 1-3 come from `reports/` (full runs), so they differ slightly from the notebooks.
-- **Branch:** QR code and Colab links point to `feature/baseline-drift-compliance`. After merging to `main`,
-  replace it in `index.html` and in `scripts/make_slide_assets.py`, then regenerate the assets.
+- **Branch:** QR code and Colab links point to `main`. If you rename or fork the repo, replace the URL in `index.html` and in `scripts/make_slide_assets.py`, then regenerate the assets.
 - Slides with fabricated data carry the `SINTÉTICO` badge. Compliance slides are not legal advice.

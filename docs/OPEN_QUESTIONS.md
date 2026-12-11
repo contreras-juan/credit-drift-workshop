@@ -16,7 +16,7 @@
 - Assumption: student notebooks use only the Zenodo data; block 2 reads a committed aggregate (`notebooks/assets/censoring_36m.csv`, no loan-level rows), so no Kaggle login is needed.
 - Assumption: notebooks sample the training set (100-150 k) to stay fast; numbers differ slightly from REPORT.md.
 - `ipykernel` added to dev dependencies so notebooks run in the devcontainer without extra installs.
-- Open: Colab notebooks clone `feature/baseline-drift-compliance`; change `BRANCH` after merging to `main`.
+- Done: Colab notebooks and slide links point to `main` (merged).
 - Decided: `notebooks/` holds the solved notebooks (markdown in Spanish); no `solutions/` folder. `01_baseline.ipynb` was removed as superseded.
 - Decided: no exercises with TODOs. Students run the solved notebooks, change parameters and discuss the questions.
 - Open: notebooks have not been run on Colab.

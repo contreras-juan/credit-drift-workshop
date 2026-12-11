@@ -125,7 +125,7 @@
       </div>
       <div class="qr">
         <img src="assets/qr-repo.svg" alt="Código QR al repositorio del taller">
-        <p><a href="https://github.com/contreras-juan/credit-drift-workshop/tree/feature/baseline-drift-compliance">github.com/contreras-juan/credit-drift-workshop</a><br><span class="muted">rama feature/baseline-drift-compliance</span></p>
+        <p><a href="https://github.com/contreras-juan/credit-drift-workshop/tree/main">github.com/contreras-juan/credit-drift-workshop</a><br><span class="muted">rama main</span></p>
       </div>
     </div>
     <aside class="notes">Que todos lancen la descarga ahora, mientras hablamos. Verificar manos levantadas antes del bloque 1.</aside>
@@ -166,7 +166,7 @@
       <div class="card"><h3>Haz</h3><ol><li>Ejecuta el split aleatorio</li><li>Ejecuta el split temporal</li><li>Grafica AUC y O/E por trimestre</li></ol></div>
       <div class="card alt"><h3>Discute</h3><p>A partir de 2016Q2, AUC y O/E cuentan historias distintas. ¿Con cuál activarías una alerta?</p></div>
     </div>
-    <p class="small" style="margin-top: 1.2em"><a href="https://colab.research.google.com/github/contreras-juan/credit-drift-workshop/blob/feature/baseline-drift-compliance/notebooks/01_temporal_baseline.ipynb">Abrir en Google Colab →</a></p>
+    <p class="small" style="margin-top: 1.2em"><a href="https://colab.research.google.com/github/contreras-juan/credit-drift-workshop/blob/main/notebooks/01_temporal_baseline.ipynb">Abrir en Google Colab →</a></p>
     <aside class="notes">Unos 25 minutos. Si alguien no logra descargar los datos, que trabaje en pareja.</aside>
   </section>
 
@@ -212,7 +212,7 @@
       <div class="card"><h3>Haz</h3><ol><li>Calcula la proporción con etiqueta</li><li>Compara impago observado y predicho</li><li>Quédate solo con cohortes maduras</li></ol></div>
       <div class="card alt"><h3>Discute</h3><p>Un tablero sobre préstamos resueltos habría disparado una alarma en 2016Q2. ¿Habría tenido razón?</p></div>
     </div>
-    <p class="small" style="margin-top: 1.2em"><a href="https://colab.research.google.com/github/contreras-juan/credit-drift-workshop/blob/feature/baseline-drift-compliance/notebooks/02_label_censoring.ipynb">Abrir en Google Colab →</a></p>
+    <p class="small" style="margin-top: 1.2em"><a href="https://colab.research.google.com/github/contreras-juan/credit-drift-workshop/blob/main/notebooks/02_label_censoring.ipynb">Abrir en Google Colab →</a></p>
     <aside class="notes">Unos 20 minutos. Este laboratorio usa una tabla agregada: no necesita descargar nada más.</aside>
   </section>
 
@@ -281,7 +281,7 @@
       <div class="card"><h3>Haz</h3><ol><li>Inyecta los dos cambios</li><li>Calcula PSI por variable</li><li>Sigue AUC y O/E mes a mes</li></ol></div>
       <div class="card alt"><h3>Discute</h3><p>¿Cuál de los cambios inyectados detecta PSI? ¿Cuál le resulta invisible, y por qué?</p></div>
     </div>
-    <p class="small" style="margin-top: 1.2em"><a href="https://colab.research.google.com/github/contreras-juan/credit-drift-workshop/blob/feature/baseline-drift-compliance/notebooks/03_drift_monitoring.ipynb">Abrir en Google Colab →</a></p>
+    <p class="small" style="margin-top: 1.2em"><a href="https://colab.research.google.com/github/contreras-juan/credit-drift-workshop/blob/main/notebooks/03_drift_monitoring.ipynb">Abrir en Google Colab →</a></p>
     <aside class="notes">Unos 20 minutos. Cambios: ingreso baja hasta 15 % y DTI sube hasta 4 puntos (entradas); solicitantes con FICO alto incumplen más (relación).</aside>
   </section>
 
@@ -377,7 +377,7 @@
       <div class="card"><h3>Haz</h3><ol><li>Mide el O/E del modelo sin calibrar</li><li>Calibra con isotónica suavizada</li><li>Repite con etiquetas inmaduras</li></ol></div>
       <div class="card alt"><h3>Discute</h3><p>¿Por qué el O/E no llega a 1? ¿Qué pasa si calibras con la ventana equivocada?</p></div>
     </div>
-    <p class="small" style="margin-top: 1.2em"><a href="https://colab.research.google.com/github/contreras-juan/credit-drift-workshop/blob/feature/baseline-drift-compliance/notebooks/04_calibration.ipynb">Abrir en Google Colab →</a></p>
+    <p class="small" style="margin-top: 1.2em"><a href="https://colab.research.google.com/github/contreras-juan/credit-drift-workshop/blob/main/notebooks/04_calibration.ipynb">Abrir en Google Colab →</a></p>
     <aside class="notes">Unos 15 minutos. Resultados: O/E 1,25 sin calibrar, 1,10 calibrado con 2014, 2,30 si se calibra con etiquetas inmaduras de 2018.</aside>
   </section>
 
@@ -475,7 +475,7 @@
       <div class="card"><h3>Haz</h3><ol><li>Prueba de fuga y de impacto</li><li>SHAP en los dos modelos</li><li>Cambia <code>INCOME_LOGIT = -2.0</code> y luego <code>APPROVE_SHARE = 0.50</code></li></ol></div>
       <div class="card alt"><h3>Discute</h3><p>¿Cuándo cae una variante por debajo de 0,80, y por qué quitar el código postal no lo arregla?</p></div>
     </div>
-    <p class="small" style="margin-top: 1.2em"><a href="https://colab.research.google.com/github/contreras-juan/credit-drift-workshop/blob/feature/baseline-drift-compliance/notebooks/05_compliance_audit.ipynb">Abrir en Google Colab →</a></p>
+    <p class="small" style="margin-top: 1.2em"><a href="https://colab.research.google.com/github/contreras-juan/credit-drift-workshop/blob/main/notebooks/05_compliance_audit.ipynb">Abrir en Google Colab →</a></p>
     <aside class="notes">Unos 35 minutos. Con -2.0 la razón del grupo queda en 0,86 (todas las variables) y 0,84 (sin geografía); al aprobar solo 50 %, 0,76 y 0,74.</aside>
   </section>
 
@@ -534,7 +534,7 @@
       <div class="card"><h3>Haz</h3><ol><li>Entrena y guarda un modelo versionado</li><li>Llama a <code>/predict</code> con datos malos</li><li>Pide la explicación en <code>/explain</code></li></ol></div>
       <div class="card alt"><h3>Discute</h3><p>Si todas las respuestas son <code>200</code>, ¿quién se entera del error, y cuándo?</p></div>
     </div>
-    <p class="small" style="margin-top: 1.2em"><a href="https://colab.research.google.com/github/contreras-juan/credit-drift-workshop/blob/feature/baseline-drift-compliance/notebooks/06_serving_api.ipynb">Abrir en Google Colab →</a></p>
+    <p class="small" style="margin-top: 1.2em"><a href="https://colab.research.google.com/github/contreras-juan/credit-drift-workshop/blob/main/notebooks/06_serving_api.ipynb">Abrir en Google Colab →</a></p>
     <aside class="notes">Unos 12 minutos. Usa el cliente de pruebas de FastAPI: no hacen falta puertos.</aside>
   </section>
 
@@ -576,7 +576,7 @@
       <div class="card"><h3>Haz</h3><ol><li><code>healthy</code>: solicitudes reales de 2015</li><li><code>unit_bug</code>: ingreso mensual</li><li><code>synthetic_drift</code>: entradas y relación cambian</li></ol></div>
       <div class="card alt"><h3>Discute</h3><p>¿Qué escenario detecta cada control? ¿Alguno pasa ambos?</p></div>
     </div>
-    <p class="small" style="margin-top: 1.2em"><a href="https://colab.research.google.com/github/contreras-juan/credit-drift-workshop/blob/feature/baseline-drift-compliance/notebooks/07_production_monitoring.ipynb">Abrir en Google Colab →</a></p>
+    <p class="small" style="margin-top: 1.2em"><a href="https://colab.research.google.com/github/contreras-juan/credit-drift-workshop/blob/main/notebooks/07_production_monitoring.ipynb">Abrir en Google Colab →</a></p>
     <aside class="notes">Unos 8 minutos.</aside>
   </section>
 
@@ -626,7 +626,7 @@
     <h2>¿Preguntas?</h2>
     <div class="cols" style="margin-top: 1em">
       <div class="qr"><img src="assets/qr-linkedin.svg" alt="Código QR al perfil de LinkedIn"><p>Conectemos<br><a href="https://www.linkedin.com/in/juanf-contreras/">linkedin.com/in/juanf-contreras</a></p></div>
-      <div class="qr"><img src="assets/qr-repo.svg" alt="Código QR al repositorio del taller"><p>Material del taller<br><a href="https://github.com/contreras-juan/credit-drift-workshop/tree/feature/baseline-drift-compliance">github.com/contreras-juan/credit-drift-workshop</a></p></div>
+      <div class="qr"><img src="assets/qr-repo.svg" alt="Código QR al repositorio del taller"><p>Material del taller<br><a href="https://github.com/contreras-juan/credit-drift-workshop/tree/main">github.com/contreras-juan/credit-drift-workshop</a></p></div>
     </div>
     <aside class="notes">Dejar esta diapositiva mientras salen.</aside>
   </section>
