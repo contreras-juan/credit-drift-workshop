@@ -22,7 +22,7 @@
       <p class="lead">Qué se necesita para llevar un modelo de machine learning a producción,<br>y por qué los modelos fallan en silencio.</p>
       <p class="muted">Juan Felipe Contreras · Senior Data Scientist &amp; ML/AI Engineer</p>
     </div>
-    <aside class="notes">8:00. Bienvenida. Cuatro horas, seis laboratorios, un solo caso: puntaje de crédito.</aside>
+    <aside class="notes">8:00. Bienvenida. Cuatro horas, siete laboratorios, un solo caso: puntaje de crédito.</aside>
   </section>
 
   <section>
@@ -91,20 +91,21 @@
 
   <section>
     <p class="kicker">La mañana</p>
-    <h2>Seis preguntas, seis laboratorios</h2>
+    <h2>Siete preguntas, siete laboratorios</h2>
     <table>
       <thead><tr><th>Hora</th><th>Bloque</th><th>Al terminar podrás…</th></tr></thead>
       <tbody>
         <tr><td>8:15</td><td>1 · Evaluar como se va a usar</td><td>evaluar con split temporal, por periodo</td></tr>
-        <tr><td>8:55</td><td>2 · ¿Drift o etiquetas incompletas?</td><td>revisar la madurez de las etiquetas</td></tr>
-        <tr><td>9:30</td><td>3 · Lo que el monitoreo ve</td><td>separar monitoreo de entradas y de resultados</td></tr>
-        <tr class="break"><td>10:05</td><td>Pausa</td><td></td></tr>
-        <tr><td>10:20</td><td>4 · Auditoría de proxies</td><td>distinguir fuga de información e impacto</td></tr>
-        <tr><td>11:15</td><td>5 · Del notebook al servicio</td><td>nombrar lo que falta para producción</td></tr>
-        <tr><td>11:35</td><td>6 · Monitorear el servicio</td><td>saber qué se detecta hoy y qué mucho después</td></tr>
+        <tr><td>8:50</td><td>2 · ¿Drift o etiquetas incompletas?</td><td>revisar la madurez de las etiquetas</td></tr>
+        <tr><td>9:20</td><td>3 · Lo que el monitoreo ve</td><td>separar monitoreo de entradas y de resultados</td></tr>
+        <tr class="break"><td>9:55</td><td>Pausa</td><td></td></tr>
+        <tr><td>10:05</td><td>4 · Calibrar las probabilidades</td><td>medir y corregir el nivel de las probabilidades</td></tr>
+        <tr><td>10:35</td><td>5 · Auditoría de proxies</td><td>distinguir fuga de información e impacto</td></tr>
+        <tr><td>11:20</td><td>6 · Del notebook al servicio</td><td>nombrar lo que falta para producción</td></tr>
+        <tr><td>11:38</td><td>7 · Monitorear el servicio</td><td>saber qué se detecta hoy y qué mucho después</td></tr>
       </tbody>
     </table>
-    <aside class="notes">Cierre y preguntas a las 11:50.</aside>
+    <aside class="notes">Cierre y preguntas a las 11:52.</aside>
   </section>
 
   <section>
@@ -130,7 +131,7 @@
     <aside class="notes">Que todos lancen la descarga ahora, mientras hablamos. Verificar manos levantadas antes del bloque 1.</aside>
   </section>
 
-  <!-- ===================== Block 1, 8:15-8:55 ===================== -->
+  <!-- ===================== Block 1, 8:15-8:50 ===================== -->
 
   <section>
 <div class="cover">
@@ -177,7 +178,7 @@
     <aside class="notes">La historia de libro (el split aleatorio infla mucho el AUC) no se cumple en estos datos, y solo se sabe después de medir. Antes de gritar drift: ¿podemos confiar en las etiquetas recientes?</aside>
   </section>
 
-  <!-- ===================== Block 2, 8:55-9:30 ===================== -->
+  <!-- ===================== Block 2, 8:50-9:20 ===================== -->
 
   <section>
 <div class="cover">
@@ -186,7 +187,7 @@
       <div class="rule"></div>
       <p class="lead muted">De 16,1 % en 2016Q1 a 22,4 % en 2016Q2 (préstamos a 36 meses).</p>
     </div>
-    <aside class="notes">8:55. Votación: reentrenar, esperar o investigar. Pedir una razón a cada grupo.</aside>
+    <aside class="notes">8:50. Votación: reentrenar, esperar o investigar. Pedir una razón a cada grupo.</aside>
   </section>
 
   <section>
@@ -223,7 +224,7 @@
     <aside class="notes">Es evidencia circunstancial fuerte, no una prueba. La falla silenciosa puede venir de los datos de evaluación y no del modelo. Pregunta puente: si las etiquetas tardan años, ¿qué monitoreamos mientras tanto?</aside>
   </section>
 
-  <!-- ===================== Block 3, 9:30-10:05 ===================== -->
+  <!-- ===================== Block 3, 9:20-9:55 ===================== -->
 
   <section>
 <div class="cover">
@@ -232,7 +233,7 @@
       <div class="rule"></div>
       <p class="lead muted">Sin etiquetas nuevas, las entradas son lo único que puedes mirar hoy.</p>
     </div>
-    <aside class="notes">9:30. Pedir un ejemplo de algo que cambie sin que cambien las entradas.</aside>
+    <aside class="notes">9:20. Pedir un ejemplo de algo que cambie sin que cambien las entradas.</aside>
   </section>
 
   <section>
@@ -292,32 +293,75 @@
     <aside class="notes">AUC de diciembre: 0,645 real y 0,549 sintético. Pregunta: ¿cuándo tendrías estas etiquetas en la vida real? Pedir una política de alertas: señal, umbral, a quién y qué pasa después.</aside>
   </section>
 
-  <!-- ===================== Break, 10:05-10:20 ===================== -->
+  <!-- ===================== Break, 9:55-10:05 ===================== -->
 
   <section>
 <div class="cover">
-      <p class="kicker">10:05 – 10:20</p>
+      <p class="kicker">9:55 – 10:05</p>
       <h1>Pausa</h1>
       <div class="rule"></div>
-      <p class="lead muted">A la vuelta: un modelo que nunca vio el atributo protegido.</p>
+      <p class="lead muted">A la vuelta: ¿las probabilidades del modelo son ciertas?</p>
     </div>
     <aside class="notes">Aprovechar para resolver problemas de entorno.</aside>
   </section>
 
-  <!-- ===================== Block 4, 10:20-11:15 ===================== -->
+  <!-- ===================== Block 4, 10:05-10:35 ===================== -->
 
   <section>
 <div class="cover">
-      <p class="kicker">Bloque 4 · Auditoría de proxies</p>
+      <p class="kicker">Bloque 4 · Calibrar las probabilidades</p>
+      <h2 class="hook">El AUC no se movió.<br>¿Las probabilidades siguen siendo ciertas?</h2>
+      <div class="rule"></div>
+      <p class="lead muted">Un modelo puede ordenar perfecto y decir un número equivocado.</p>
+    </div>
+    <aside class="notes">10:05. Preguntar: si multiplico todas las probabilidades por 0,5, ¿qué pasa con el AUC? ¿Y con la provisión de pérdidas?</aside>
+  </section>
+
+  <section>
+<p class="kicker">Bloque 4 · Calibrar las probabilidades</p>
+    <h2>Ordenar no es acertar el número</h2>
+    <div class="cols">
+      <div class="card">
+        <h3>Discriminación: AUC</h3>
+        <p>¿Los préstamos riesgosos quedan por encima de los seguros?</p>
+        <p class="muted">Solo depende del orden.</p>
+      </div>
+      <div class="card alt">
+        <h3>Calibración: O/E</h3>
+        <p>De los que dijiste 20 %, ¿incumplió uno de cada cinco?</p>
+        <p class="muted">Precio, provisiones y umbrales dependen de esto.</p>
+      </div>
+    </div>
+    <div class="callout"><p>Con 2012-2013 como entrenamiento, el modelo predice 16 % y el impago real en 2015 es 20 %: faltan <strong>313 millones de USD</strong> en la pérdida esperada, con un AUC de 0,648.</p></div>
+    <aside class="notes">La cuenta de dinero es una simplificación pedagógica: probabilidad por monto, sin recuperaciones. Calibrar es un mapa monótono: no cambia el orden, corrige el nivel. Isotónica = función escalonada; la versión suavizada de calibre quita los escalones.</aside>
+  </section>
+
+  <section>
+<p class="kicker">Bloque 4 · Calibrar las probabilidades · Laboratorio</p>
+    <h2>Abre <code>04_calibration</code></h2>
+    <p class="lead">Calibra con una ventana propia, reciente y madura.</p>
+    <div class="cols">
+      <div class="card"><h3>Haz</h3><ol><li>Mide el O/E del modelo sin calibrar</li><li>Calibra con isotónica suavizada</li><li>Repite con etiquetas inmaduras</li></ol></div>
+      <div class="card alt"><h3>Discute</h3><p>¿Por qué el O/E no llega a 1? ¿Qué pasa si calibras con la ventana equivocada?</p></div>
+    </div>
+    <p class="small" style="margin-top: 1.2em"><a href="https://colab.research.google.com/github/contreras-juan/credit-drift-workshop/blob/feature/baseline-drift-compliance/notebooks/04_calibration.ipynb">Abrir en Google Colab →</a></p>
+    <aside class="notes">Unos 15 minutos. Resultados: O/E 1,25 sin calibrar, 1,10 calibrado con 2014, 2,30 si se calibra con etiquetas inmaduras de 2018.</aside>
+  </section>
+
+  <!-- ===================== Block 5, 10:35-11:20 ===================== -->
+
+  <section>
+<div class="cover">
+      <p class="kicker">Bloque 5 · Auditoría de proxies</p>
       <h2 class="hook">Nunca le dimos el atributo protegido.<br>¿Es suficiente?</h2>
       <div class="rule"></div>
       <p class="lead muted"><span class="badge">SINTÉTICO</span> <code>synth_group</code> (G1/G2) y <code>synth_age</code> son inventados. Ejercicio educativo, no es asesoría legal.</p>
     </div>
-    <aside class="notes">10:20. Recoger respuestas sí/no y volver a ellas al final del bloque.</aside>
+    <aside class="notes">10:35. Recoger respuestas sí/no y volver a ellas al final del bloque.</aside>
   </section>
 
   <section>
-<p class="kicker">Bloque 4 · Auditoría de proxies</p>
+<p class="kicker">Bloque 5 · Auditoría de proxies</p>
     <h2>Dos pruebas distintas</h2>
     <div class="cols">
       <div class="card">
@@ -336,7 +380,7 @@
   </section>
 
   <section>
-<p class="kicker">Bloque 4 · Auditoría de proxies</p>
+<p class="kicker">Bloque 5 · Auditoría de proxies</p>
     <h2>SHAP: en qué se apoya el modelo</h2>
     <p>Para cada solicitud, cuánto <strong>sube o baja</strong> el riesgo cada variable (en log-odds). El promedio del valor absoluto da la importancia global.</p>
     <div class="cols">
@@ -348,7 +392,7 @@
   </section>
 
   <section class="dense">
-    <p class="kicker">Bloque 4 · Auditoría de proxies</p>
+    <p class="kicker">Bloque 5 · Auditoría de proxies</p>
     <h2>SHAP: cómo se calcula</h2>
     <p>Reparte la predicción entre las variables, con los <strong>valores de Shapley</strong> de la teoría de juegos.</p>
     <div class="formula">φ<sub>i</sub> = Σ<sub>S ⊆ F∖{i}</sub> <span class="frac"><span>|S|! (|F| − |S| − 1)!</span><span>|F|!</span></span> [ v(S ∪ {i}) − v(S) ]</div>
@@ -364,19 +408,19 @@
   </section>
 
   <section>
-<p class="kicker">Bloque 4 · Auditoría de proxies · Laboratorio</p>
-    <h2>Abre <code>04_compliance_audit</code></h2>
+<p class="kicker">Bloque 5 · Auditoría de proxies · Laboratorio</p>
+    <h2>Abre <code>05_compliance_audit</code></h2>
     <p class="lead">Audita tres conjuntos de variables con atributos <span class="badge">SINTÉTICO</span>.</p>
     <div class="cols">
       <div class="card"><h3>Haz</h3><ol><li>Prueba de fuga y de impacto</li><li>SHAP en los dos modelos</li><li>Cambia <code>INCOME_LOGIT = -2.0</code> y luego <code>APPROVE_SHARE = 0.50</code></li></ol></div>
       <div class="card alt"><h3>Discute</h3><p>¿Cuándo cae una variante por debajo de 0,80, y por qué quitar el código postal no lo arregla?</p></div>
     </div>
-    <p class="small" style="margin-top: 1.2em"><a href="https://colab.research.google.com/github/contreras-juan/credit-drift-workshop/blob/feature/baseline-drift-compliance/notebooks/04_compliance_audit.ipynb">Abrir en Google Colab →</a></p>
+    <p class="small" style="margin-top: 1.2em"><a href="https://colab.research.google.com/github/contreras-juan/credit-drift-workshop/blob/feature/baseline-drift-compliance/notebooks/05_compliance_audit.ipynb">Abrir en Google Colab →</a></p>
     <aside class="notes">Unos 35 minutos. Con -2.0 la razón del grupo queda en 0,86 (todas las variables) y 0,84 (sin geografía); al aprobar solo 50 %, 0,76 y 0,74.</aside>
   </section>
 
   <section>
-<p class="kicker">Bloque 4 · Auditoría de proxies · Lo que vimos <span class="badge">SINTÉTICO</span></p>
+<p class="kicker">Bloque 5 · Auditoría de proxies · Lo que vimos <span class="badge">SINTÉTICO</span></p>
     <h2>Quitar la geografía reduce la fuga, no la razón de aprobación</h2>
     <table>
       <thead><tr><th>Variables</th><th>AUC</th><th>Reconstruir G2</th><th>Reconstruir 62+</th><th>Razón G2/G1</th><th>Razón 62+/resto</th></tr></thead>
@@ -391,7 +435,7 @@
   </section>
 
   <section>
-<p class="kicker">Bloque 4 · Auditoría de proxies</p>
+<p class="kicker">Bloque 5 · Auditoría de proxies</p>
     <h2>La auditoría informa; la decisión es de personas</h2>
     <ul>
       <li>¿Qué variables son legítimas para decidir un crédito, y quién lo define?</li>
@@ -403,10 +447,10 @@
     <aside class="notes">Pedir a dos o tres personas que lean sus frases. Volver a la votación del inicio del bloque.</aside>
   </section>
 
-  <!-- ===================== Block 5, 11:15-11:35 ===================== -->
+  <!-- ===================== Block 6, 11:20-11:38 ===================== -->
 
   <section>
-<p class="kicker">Bloque 5 · Del notebook al servicio</p>
+<p class="kicker">Bloque 6 · Del notebook al servicio</p>
     <h2>Un servicio es más que <code>model.predict</code></h2>
     <div class="flow">
       <div class="step">Solicitud</div><div class="arrow">→</div>
@@ -419,23 +463,23 @@
       <div class="card"><h3>Registro de predicciones</h3><p>Entrada, puntaje, versión y <code>request_id</code>. Sin él no hay nada que monitorear ni auditar.</p></div>
       <div class="card alt"><h3>Sin geografía</h3><p>La auditoría mostró que no aporta precisión y funciona como proxy.</p></div>
     </div>
-    <aside class="notes">11:15. Preguntar: ¿qué pasa si entrenamiento y servicio calculan las variables con copias distintas del código?</aside>
+    <aside class="notes">11:20. Preguntar: ¿qué pasa si entrenamiento y servicio calculan las variables con copias distintas del código?</aside>
   </section>
 
   <section>
-<p class="kicker">Bloque 5 · Del notebook al servicio · Laboratorio</p>
-    <h2>Abre <code>05_serving_api</code></h2>
+<p class="kicker">Bloque 6 · Del notebook al servicio · Laboratorio</p>
+    <h2>Abre <code>06_serving_api</code></h2>
     <p class="lead">Sirve el modelo, mándale errores y mira cuáles atrapa.</p>
     <div class="cols">
       <div class="card"><h3>Haz</h3><ol><li>Entrena y guarda un modelo versionado</li><li>Llama a <code>/predict</code> con datos malos</li><li>Pide la explicación en <code>/explain</code></li></ol></div>
       <div class="card alt"><h3>Discute</h3><p>Si todas las respuestas son <code>200</code>, ¿quién se entera del error, y cuándo?</p></div>
     </div>
-    <p class="small" style="margin-top: 1.2em"><a href="https://colab.research.google.com/github/contreras-juan/credit-drift-workshop/blob/feature/baseline-drift-compliance/notebooks/05_serving_api.ipynb">Abrir en Google Colab →</a></p>
+    <p class="small" style="margin-top: 1.2em"><a href="https://colab.research.google.com/github/contreras-juan/credit-drift-workshop/blob/feature/baseline-drift-compliance/notebooks/06_serving_api.ipynb">Abrir en Google Colab →</a></p>
     <aside class="notes">Unos 12 minutos. Usa el cliente de pruebas de FastAPI: no hacen falta puertos.</aside>
   </section>
 
   <section>
-<p class="kicker">Bloque 5 · Del notebook al servicio · Lo que vimos</p>
+<p class="kicker">Bloque 6 · Del notebook al servicio · Lo que vimos</p>
     <h2>El contrato atrapa lo imposible, no lo equivocado</h2>
     <table>
       <thead><tr><th>Solicitud</th><th>Respuesta</th><th>p(impago)</th></tr></thead>
@@ -450,10 +494,10 @@
     <aside class="notes">¿Reglas más estrictas en el contrato? ¿Qué clientes legítimos se rechazarían? La explicación de /explain no es un aviso legal de rechazo.</aside>
   </section>
 
-  <!-- ===================== Block 6, 11:35-11:50 ===================== -->
+  <!-- ===================== Block 7, 11:38-11:52 ===================== -->
 
   <section>
-<p class="kicker">Bloque 6 · Monitorear el servicio</p>
+<p class="kicker">Bloque 7 · Monitorear el servicio</p>
     <h2>¿Cuándo te enteras?</h2>
     <div class="cols three">
       <div class="card"><h3>El mismo día</h3><p>PSI sobre las entradas registradas.</p></div>
@@ -461,23 +505,23 @@
       <div class="card alt"><h3>Años después</h3><p>AUC y O/E con etiquetas maduras (<code>POST /outcomes</code>).</p></div>
     </div>
     <div class="callout"><p>Umbrales del laboratorio, elegidos para enseñar: PSI 0,10 / 0,25 · O/E entre 0,80 y 1,25 · caída de AUC de 0,05.</p></div>
-    <aside class="notes">11:35. Conectar con el bloque 2: la etiqueta de un préstamo a 36 meses tarda.</aside>
+    <aside class="notes">11:38. Conectar con el bloque 2: la etiqueta de un préstamo a 36 meses tarda.</aside>
   </section>
 
   <section>
-<p class="kicker">Bloque 6 · Monitorear el servicio · Laboratorio</p>
-    <h2>Abre <code>06_production_monitoring</code></h2>
+<p class="kicker">Bloque 7 · Monitorear el servicio · Laboratorio</p>
+    <h2>Abre <code>07_production_monitoring</code></h2>
     <p class="lead">Manda tres tandas de tráfico, dos de ellas <span class="badge">SINTÉTICO</span>, y revisa las alertas.</p>
     <div class="cols">
       <div class="card"><h3>Haz</h3><ol><li><code>healthy</code>: solicitudes reales de 2015</li><li><code>unit_bug</code>: ingreso mensual</li><li><code>synthetic_drift</code>: entradas y relación cambian</li></ol></div>
       <div class="card alt"><h3>Discute</h3><p>¿Qué escenario detecta cada control? ¿Alguno pasa ambos?</p></div>
     </div>
-    <p class="small" style="margin-top: 1.2em"><a href="https://colab.research.google.com/github/contreras-juan/credit-drift-workshop/blob/feature/baseline-drift-compliance/notebooks/06_production_monitoring.ipynb">Abrir en Google Colab →</a></p>
+    <p class="small" style="margin-top: 1.2em"><a href="https://colab.research.google.com/github/contreras-juan/credit-drift-workshop/blob/feature/baseline-drift-compliance/notebooks/07_production_monitoring.ipynb">Abrir en Google Colab →</a></p>
     <aside class="notes">Unos 8 minutos.</aside>
   </section>
 
   <section>
-<p class="kicker">Bloque 6 · Monitorear el servicio · Lo que vimos <span class="badge">SINTÉTICO</span></p>
+<p class="kicker">Bloque 7 · Monitorear el servicio · Lo que vimos <span class="badge">SINTÉTICO</span></p>
     <h2>Cada control ve una parte del daño</h2>
     <table>
       <thead><tr><th>Tráfico</th><th>Entradas (el mismo día)</th><th>O/E</th><th>AUC (base 0,651)</th><th>Resultado</th></tr></thead>
@@ -491,7 +535,7 @@
     <aside class="notes">La alerta de AUC supera el umbral por muy poco: cambiar el umbral cambia el veredicto. Pedir el procedimiento: quién recibe la alerta, qué revisa primero y cuándo se vuelve a la versión anterior.</aside>
   </section>
 
-  <!-- ===================== Closing, 11:50-12:00 ===================== -->
+  <!-- ===================== Closing, 11:52-12:00 ===================== -->
 
   <section>
 <p class="kicker">Cierre</p>
@@ -503,7 +547,7 @@
       <li>Quitar un atributo no elimina su influencia: mide fuga e impacto.</li>
       <li>Sin errores no significa sin fallas: registra, monitorea y asigna responsables.</li>
     </ol>
-    <aside class="notes">11:50. Volver a la apuesta del bloque 1.</aside>
+    <aside class="notes">11:52. Volver a la apuesta del bloque 1.</aside>
   </section>
 
   <section>

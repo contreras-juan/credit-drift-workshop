@@ -35,3 +35,10 @@
 - Monitoring thresholds (PSI 0.10/0.25, O/E 0.80-1.25, AUC drop 0.05) are arbitrary teaching values.
 - Decided: no LLM block; the case does not need it. Its 8 minutes went to blocks 5-6.
 - Open: blocks 5-6 get 35 minutes in the agenda; rehearse.
+
+## Block 4 (calibration) and renumbering
+- Notebooks 04-06 became 05-07 and blocks were renumbered to match; older notes above use the previous numbering.
+- Added `calibre==0.4.0` for `SmoothedIsotonicRegression` (decided by the author). It pulls `cvxpy` and solvers (about 130 MB) that this class does not use. Alternative if setup time matters: a ~20-line smoothed isotonic in `src/`.
+- Agenda re-timed to fit 7 blocks (blocks 6-7 now 18 and 14 minutes). Rehearse on Colab and re-time.
+- The 2014 calibration window may include unresolved 60-month loans in this file; the notebook says so.
+- Open: the deck's result numbers for block 4 (O/E 1.25, 1.10, 2.30; 313 M USD) are copied by hand from the notebook output.
