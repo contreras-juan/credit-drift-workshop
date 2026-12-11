@@ -1,0 +1,74 @@
+/* Workshop theme: light background and large type so it reads on a projector. System fonts only. */
+:root {
+  --bg: #fbfaf7;
+  --ink: #111827;
+  --muted: #5b6472;
+  --line: #dcd8cf;
+  --card: #ffffff;
+  --blue: #1f5fbf;
+  --orange: #b8430f;
+}
+
+.reveal-viewport { background: var(--bg); }
+.reveal { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 28px; color: var(--ink); }
+.reveal .slides { text-align: left; }
+.reveal .slides > section { box-sizing: border-box; height: 100%; padding: 40px 56px; }
+
+.reveal strong, .reveal th { font-weight: 700; }
+.reveal h1, .reveal h2, .reveal h3 { font-weight: 700; margin: 0 0 0.5em; line-height: 1.15; letter-spacing: -0.01em; }
+.reveal h1 { font-size: 2.7em; }
+.reveal h2 { font-size: 1.6em; }
+.reveal h3 { font-size: 1.05em; margin-bottom: 0.35em; }
+.reveal p { margin: 0 0 0.7em; line-height: 1.4; }
+.reveal ul, .reveal ol { display: block; margin: 0 0 0 1.1em; }
+.reveal li { margin-bottom: 0.45em; line-height: 1.35; }
+.reveal a { color: var(--blue); text-decoration: none; }
+.reveal code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.88em; background: #efece5; border-radius: 4px; padding: 0 0.25em; }
+
+.kicker { color: var(--orange); font-size: 0.72em; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; margin-bottom: 0.6em !important; }
+.muted { color: var(--muted); }
+.small { font-size: 0.75em; }
+.lead { font-size: 1.2em; }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.cols.three { grid-template-columns: repeat(3, 1fr); }
+.cols.wide-left { grid-template-columns: 1.7fr 1fr; align-items: center; }
+.card { background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--blue); border-radius: 10px; padding: 20px 24px; }
+.card.alt { border-top-color: var(--orange); }
+.card p:last-child, .card ul:last-child { margin-bottom: 0; }
+
+.callout { border-left: 6px solid var(--orange); background: var(--card); padding: 14px 22px; margin-top: 0.8em; }
+.callout p:last-child { margin-bottom: 0; }
+
+/* Mandatory label on any slide that shows fabricated data. */
+.badge { display: inline-block; background: var(--orange); color: #fff; font-size: 0.65em; font-weight: 700; letter-spacing: 0.06em; border-radius: 4px; padding: 3px 10px; vertical-align: middle; }
+
+.qr { text-align: center; }
+.reveal .qr img { display: block; width: 270px; height: 270px; margin: 0 auto 10px; border: 1px solid var(--line); border-radius: 10px; }
+.reveal .qr p { font-size: 0.68em; overflow-wrap: anywhere; }
+
+/* Presenter: the photo sits on top of the initials, which show if the file is missing. */
+.presenter { display: grid; grid-template-columns: 250px 1fr 300px; gap: 40px; align-items: center; margin-top: 40px; }
+.avatar { position: relative; width: 250px; height: 250px; border-radius: 50%; overflow: hidden; background: var(--blue); color: #fff; display: grid; place-items: center; font-size: 2.6em; font-weight: 700; }
+.reveal .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; margin: 0; }
+
+.reveal table { width: 100%; border-collapse: collapse; margin: 0; font-size: 0.8em; }
+.reveal table th, .reveal table td { text-align: left; border-bottom: 1px solid var(--line); padding: 7px 12px; }
+.reveal table th { color: var(--muted); font-weight: 600; }
+.reveal table tr.break td { color: var(--muted); font-style: italic; }
+
+.cover { display: grid; align-content: center; height: 100%; }
+.cover h1 { margin-bottom: 0.25em; }
+.rule { width: 90px; height: 7px; background: var(--orange); margin: 14px 0 26px; }
+
+.reveal h2.hook { font-size: 2.3em; }
+.reveal img.figure { display: block; width: 100%; max-height: 450px; object-fit: contain; margin: 0 auto 8px; }
+.reveal img.figure.short { max-height: 440px; }
+
+/* Left-to-right process diagrams. */
+.flow { display: flex; align-items: stretch; gap: 10px; margin: 0.8em 0; }
+.flow .step { flex: 1; display: grid; align-content: center; text-align: center; background: var(--card); border: 2px solid var(--blue); border-radius: 10px; padding: 16px 10px; font-size: 0.85em; line-height: 1.3; }
+.flow .arrow { align-self: center; color: var(--muted); }
+
+/* reveal.js drops slide padding in ?print-pdf mode; restore it. */
+html.reveal-print .reveal .slides .pdf-page > section { box-sizing: border-box !important; padding: 40px 56px !important; }

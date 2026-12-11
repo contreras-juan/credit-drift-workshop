@@ -21,6 +21,15 @@
 - Decided: no exercises with TODOs. Students run the solved notebooks, change parameters and discuss the questions.
 - Open: notebooks have not been run on Colab.
 
+## Slides
+- Decided: reveal.js vendored in `slides/` (works offline), own theme, no university logo.
+- Decided: the presenter slide names no employer.
+- Assumption: the presenter topics (ML in production, model monitoring, credit risk) were drafted for the author. Confirm them.
+- Decided: the author approved publishing `slides/assets/foto.jpg` in the public repo.
+- Open: QR code and Colab links point to the feature branch; change them after merging to `main` (see `slides/README.md`).
+- Open: result numbers on the slides are copied by hand from the saved notebook outputs.
+- Open: rehearse with the deck; 34 slides have not been timed.
+
 ## Blocks 5-7
 - Added `fastapi`, `uvicorn`, `httpx2` (pinned). Served model drops geography, following the audit.
 - Monitoring thresholds (PSI 0.10/0.25, O/E 0.80-1.25, AUC drop 0.05) are arbitrary teaching values.

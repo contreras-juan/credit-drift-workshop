@@ -45,11 +45,18 @@ make model serve    # then open http://localhost:8000/docs
 
 Predictions and outcomes are logged to `artifacts/` (git-ignored). Re-run `make model` after pulling changes. Workshop demo only: no authentication, no rate limiting.
 
+## Slides
+```bash
+make slides    # then open http://localhost:8123 (press S for speaker notes)
+```
+Or open `slides/index.html` directly. Editing and PDF export: [slides/README.md](slides/README.md).
+
 ## Layout
 ```
 scripts/download_data.py   download + checksum
 src/beyond_the_notebook/   data.py (split, features) · baseline.py · drift.py (PSI)
 notebooks/                 one solved notebook per workshop block (explanations in Spanish)
+slides/                    reveal.js deck (Spanish), works offline
 docs/                      agenda, learning objectives, lab notes, open questions
 tests/                     unit tests (PSI, synthetic injection)
 ```

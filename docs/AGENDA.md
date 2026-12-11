@@ -14,7 +14,7 @@
 
 | time | block | material | status |
 |---|---|---|---|
-| 8:00–8:15 | Why models fail silently; the case study; setup check | slides | to do |
+| 8:00–8:15 | Why models fail silently; the case study; setup check | `slides/` | slides ready |
 | 8:15–8:55 | **1. Evaluate the way the model will be used** | `01_temporal_baseline` | notebook ready |
 | 8:55–9:30 | **2. Drift, or labels not ready?** | `02_label_censoring` | notebook ready |
 | 9:30–10:05 | **3. What monitoring can and cannot see** (synthetic drift) | `03_drift_monitoring` | notebook ready |
@@ -22,7 +22,7 @@
 | 10:20–11:15 | **4. Proxy discrimination audit, with SHAP** (synthetic attributes) | `04_compliance_audit` | notebook ready |
 | 11:15–11:35 | **5. From notebook to service** | `05_serving_api` | notebook ready |
 | 11:35–11:50 | **6. Monitoring the service** (synthetic scenarios) | `06_production_monitoring` | notebook ready |
-| 11:50–12:00 | Wrap-up and questions | slides | to do |
+| 11:50–12:00 | Wrap-up and questions | `slides/` | slides ready |
 
 ## Block questions (the hook for each)
 1. "Your notebook says 0.66. What will production say?"

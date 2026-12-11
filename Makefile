@@ -1,4 +1,4 @@
-.PHONY: setup data baseline censoring synthetic compliance model serve test clean
+.PHONY: setup data baseline censoring synthetic compliance model serve slides test clean
 
 # scripts only save figures; notebooks keep inline plots
 export MPLBACKEND = Agg
@@ -27,6 +27,11 @@ model: data  ## Train and save the served model artifact
 
 serve:  ## Serve the model on http://localhost:8000/docs
 	uv run uvicorn beyond_the_notebook.serving:app --port 8000
+
+SLIDES_PORT ?= 8123
+
+slides:  ## Serve the workshop slides on http://localhost:8123 (override with SLIDES_PORT=...)
+	uv run python -m http.server $(SLIDES_PORT) --bind 127.0.0.1 --directory slides
 
 test:
 	uv run pytest -q
