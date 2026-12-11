@@ -1,62 +1,94 @@
-# Beyond the Notebook
+# Más allá del notebook (Beyond the Notebook)
 
-Workshop case study (Universidad Javeriana, 4 h): how a credit-scoring model goes from a notebook to production, and why it fails silently.
-This repo covers **Part 1**: a temporal baseline, drift measurement, and a compliance review of features. Part 2 adds a small serving API and production monitoring.
+Caso de estudio para un taller de 4 horas (Universidad Javeriana): cómo un modelo de scoring de crédito pasa de un notebook a producción y por qué falla en silencio.
 
-## Data
-[Lending Club "granting model" dataset](https://zenodo.org/records/11295916) (Zenodo, CC-BY-4.0, 1.35 M resolved loans, 2007–2018, 167 MB),
-a cleaned application-time subset of the public Lending Club data. No client or company data is used.
+El repositorio cubre el taller completo, en siete bloques:
 
-## Run
-One command (needs [uv](https://docs.astral.sh/uv/)):
+| Bloque | Cuaderno | Tema |
+|---|---|---|
+| (previo, opcional) | `00_EDA` | Exploración de los datos |
+| 1 | `01_temporal_baseline` | Evaluar con un split temporal, métricas por periodo |
+| 2 | `02_label_censoring` | ¿Drift o etiquetas que aún no maduran? |
+| 3 | `03_drift_monitoring` | Lo que el monitoreo de entradas (PSI) ve y lo que no (drift **sintético**) |
+| 4 | `04_calibration` | Calibrar las probabilidades con isotónica suavizada |
+| 5 | `05_compliance_audit` | Auditoría de proxies y SHAP (atributos protegidos **sintéticos**) |
+| 6 | `06_serving_api` | Del notebook a un servicio (FastAPI) |
+| 7 | `07_production_monitoring` | Monitorear el servicio (escenarios **sintéticos**) |
+
+Horario y objetivos de aprendizaje: [docs/AGENDA.md](docs/AGENDA.md). Hallazgos: [REPORT.md](REPORT.md).
+
+> **Material educativo.** El contenido de compliance no es asesoría legal.
+
+## Datos
+[Lending Club "granting model" dataset](https://zenodo.org/records/11295916) (Zenodo, CC-BY-4.0, 1,35 M de préstamos resueltos, 2007–2018, 167 MB):
+un subconjunto limpio, a nivel de solicitud, de los datos públicos de Lending Club. No se usa ningún dato de clientes ni de empresas.
+
+Los atributos protegidos (`synth_group`, `synth_age`) y el drift de los bloques 3 y 7 son **sintéticos**: están fabricados y etiquetados como tales en el código, los CSV y las figuras.
+
+## Ejecutar
+Un solo comando (requiere [uv](https://docs.astral.sh/uv/)):
 
 ```bash
 make setup baseline
 ```
 
-- **Devcontainer:** open the folder in VS Code → "Reopen in Container" (runs `make setup`), then `make baseline`.
-- **Colab:** clone the repo, open any notebook in `notebooks/` and run all.
-- **No network?** `scripts/download_data.py` fails loudly and tells you which file to place at `data/raw/LC_loans_granting_model_dataset.csv` (md5 is checked).
+- **Devcontainer:** abre la carpeta en VS Code y elige "Reopen in Container" (ejecuta `make setup`); luego `make baseline`.
+- **Colab:** cada cuaderno de `notebooks/` clona el repositorio e instala lo necesario en su primera celda. Ábrelo y ejecútalo completo.
+- **¿Sin red?** `scripts/download_data.py` falla de forma explícita e indica qué archivo debes dejar en `data/raw/LC_loans_granting_model_dataset.csv` (se verifica el md5).
 
-Outputs: `reports/auc_by_quarter.csv`, `reports/psi.csv`, `reports/summary.json`, `reports/figures/*.png`. Findings: [REPORT.md](REPORT.md).
+Salidas de `make baseline`: `reports/auc_by_quarter.csv`, `reports/psi.csv`, `reports/summary.json`, `reports/figures/*.png`.
 
-## Original file (needed for `make censoring` / `make synthetic`)
-Kaggle requires a login, so this step is manual: download `archive.zip` from
-<https://www.kaggle.com/datasets/wordsforthewise/lending-club>, extract `accepted_2007_to_2018Q4.csv.gz` to
-`data/raw/lc_original/`. Then `make censoring synthetic`.
+## Archivo original (solo para `make censoring` y `make synthetic`)
+Kaggle exige iniciar sesión, así que este paso es manual: descarga `archive.zip` de
+<https://www.kaggle.com/datasets/wordsforthewise/lending-club> y extrae `accepted_2007_to_2018Q4.csv.gz` en
+`data/raw/lc_original/`. Después ejecuta `make censoring synthetic`.
 
-- `make censoring` (real data): shows that the apparent 2016 default-rate jump is label censoring, and evaluates only matured cohorts.
-- `make synthetic`: injects **synthetic** drift (clearly labeled in code, CSVs and figures) to demonstrate drift tooling. Not a real finding.
-- `make compliance`: audit with **synthetic** protected attributes (`synth_*`, fabricated, see `synthetic_protected.py`): proxy test, adverse impact ratio, per-group accuracy, cost of removing proxies. Educational screening, not legal advice. Uses the Kaggle file if present, else the Zenodo extract. Parameters are movable from the CLI; student lab in [docs/EXERCISE_compliance.md](docs/EXERCISE_compliance.md).
+Los asistentes **no necesitan** cuenta de Kaggle: el bloque 2 usa una tabla agregada (`notebooks/assets/censoring_36m.csv`).
 
-## Serve the model
-```bash
-make model serve    # then open http://localhost:8000/docs
-```
-| Endpoint | Purpose |
+## Comandos
+| Comando | Qué hace |
 |---|---|
-| `GET /health` | liveness and model version |
-| `GET /model` | training window, features, base rate, baseline AUC |
-| `POST /predict` | score one application, returns a `request_id` |
-| `POST /predict/batch` | score up to 1000 applications |
-| `POST /explain` | per-feature contributions (describes the model; not a legal adverse action notice) |
-| `POST /outcomes` | report what happened later: `{"outcomes": [{"request_id": "...", "default": 0}]}` |
-| `GET /monitoring` | PSI on logged inputs; calibration and AUC once 200+ outcomes arrive |
+| `make setup` | instala dependencias y descarga los datos |
+| `make baseline` | entrena los modelos base con split temporal y escribe `reports/` |
+| `make censoring` | datos reales: muestra que el salto de impago de 2016 es censura de etiquetas y evalúa solo cohortes maduras |
+| `make synthetic` | inyecta drift **sintético** para demostrar las herramientas de monitoreo (no es un hallazgo real) |
+| `make compliance` | auditoría con atributos protegidos **sintéticos**: prueba de proxy, razón de impacto adverso, precisión por grupo y costo de quitar proxies. Usa el archivo de Kaggle si existe y, si no, el de Zenodo. Los parámetros se pueden mover desde la línea de comandos; laboratorio en [docs/EXERCISE_compliance.md](docs/EXERCISE_compliance.md) |
+| `make model` | entrena y guarda el modelo que se sirve |
+| `make serve` | sirve el modelo en <http://localhost:8000/docs> |
+| `make slides` | sirve las diapositivas en <http://localhost:8123> |
+| `make test` | ejecuta las pruebas |
 
-Predictions and outcomes are logged to `artifacts/` (git-ignored). Re-run `make model` after pulling changes. Workshop demo only: no authentication, no rate limiting.
-
-## Slides
+## Servir el modelo
 ```bash
-make slides    # then open http://localhost:8123 (press S for speaker notes)
+make model serve    # luego abre http://localhost:8000/docs
 ```
-Or open `slides/index.html` directly. Editing and PDF export: [slides/README.md](slides/README.md).
+| Endpoint | Para qué sirve |
+|---|---|
+| `GET /health` | disponibilidad y versión del modelo |
+| `GET /model` | ventana de entrenamiento, variables, tasa base, AUC de referencia |
+| `POST /predict` | califica una solicitud y devuelve un `request_id` |
+| `POST /predict/batch` | califica hasta 1000 solicitudes |
+| `POST /explain` | contribución de cada variable (describe el modelo; no es un aviso legal de acción adversa) |
+| `POST /outcomes` | reporta lo que pasó después: `{"outcomes": [{"request_id": "...", "default": 0}]}` |
+| `GET /monitoring` | PSI sobre las entradas registradas; calibración y AUC cuando llegan 200 o más resultados |
 
-## Layout
+Las predicciones y los resultados se registran en `artifacts/` (ignorado por git). Vuelve a ejecutar `make model` después de actualizar el repositorio. Solo para el taller: sin autenticación ni límite de uso.
+
+## Diapositivas
+```bash
+make slides    # luego abre http://localhost:8123 (tecla S para las notas del orador)
 ```
-scripts/download_data.py   download + checksum
-src/beyond_the_notebook/   data.py (split, features) · baseline.py · drift.py (PSI)
-notebooks/                 one solved notebook per workshop block (explanations in Spanish)
-slides/                    reveal.js deck (Spanish), works offline
-docs/                      agenda, learning objectives, lab notes, open questions
-tests/                     unit tests (PSI, synthetic injection)
+También puedes abrir `slides/index.html` directamente. Edición y exportación a PDF: [slides/README.md](slides/README.md).
+
+## Estructura
 ```
+scripts/download_data.py   descarga y verificación de checksum
+src/beyond_the_notebook/   data, baseline, drift (PSI), censoring, synthetic*, compliance, serving, monitoring, explain
+notebooks/                 un cuaderno resuelto por bloque (explicaciones en español, código en inglés)
+slides/                    presentación reveal.js (en español), funciona sin conexión
+docs/                      agenda, laboratorio de compliance, preguntas abiertas
+tests/                     pruebas unitarias (PSI, inyección sintética, atributos sintéticos, API, SHAP)
+```
+
+## Nota sobre el idioma
+Los cuadernos (texto), las diapositivas y este README están en español. El código, los comentarios y los nombres están en inglés.
