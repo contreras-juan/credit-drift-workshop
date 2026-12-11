@@ -18,5 +18,11 @@
 - `ipykernel` added to dev dependencies so notebooks run in the devcontainer without extra installs.
 - Open: Colab notebooks clone `feature/baseline-drift-compliance`; change `BRANCH` after merging to `main`.
 - Decided: `notebooks/` holds the solved notebooks (markdown in Spanish); no `solutions/` folder. `01_baseline.ipynb` was removed as superseded.
-- Open: should exercises with TODOs still be derived, and where would they live? (CLAUDE.md still describes `solutions/`.)
+- Decided: no exercises with TODOs. Students run the solved notebooks, change parameters and discuss the questions.
 - Open: notebooks have not been run on Colab.
+
+## Blocks 5-7
+- Added `fastapi`, `uvicorn`, `httpx2` (pinned). Served model drops geography, following the audit.
+- Monitoring thresholds (PSI 0.10/0.25, O/E 0.80-1.25, AUC drop 0.05) are arbitrary teaching values.
+- Decided: no LLM block; the case does not need it. Its 8 minutes went to blocks 5-6.
+- Open: blocks 5-6 get 35 minutes in the agenda; rehearse.

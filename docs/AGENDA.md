@@ -20,7 +20,8 @@
 | 1:35–2:15 | **3. What monitoring can and cannot see** (synthetic drift) | `03_drift_monitoring` | notebook ready |
 | 2:15–2:30 | Break | | |
 | 2:30–3:15 | **4. Proxy discrimination audit** (synthetic attributes) | `04_compliance_audit` | notebook ready |
-| 3:15–3:50 | **5. Serving, monitoring in production, LLM-assisted evaluation** | not built | to do |
+| 3:15–3:35 | **5. From notebook to service** | `05_serving_api` | notebook ready |
+| 3:35–3:50 | **6. Monitoring the service** (synthetic scenarios) | `06_production_monitoring` | notebook ready |
 | 3:50–4:00 | Wrap-up and questions | slides | to do |
 
 ## Block questions (the hook for each)

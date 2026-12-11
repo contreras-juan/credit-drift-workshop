@@ -24,17 +24,25 @@ def _emp_to_years(s: pd.Series) -> pd.Series:
     return out.fillna(num)  # 'no information' -> NaN
 
 
+def add_features(df: pd.DataFrame) -> pd.DataFrame:
+    """Raw columns -> model features. Shared by training and serving, so they cannot diverge."""
+    df = df.copy()
+    df["emp_length_yrs"] = _emp_to_years(df["emp_length"].astype("string"))
+    if "zip_code" in df:
+        df["zip3"] = df["zip_code"].astype("string").str[:3]
+    for c in CATEGORICAL:
+        if c in df:
+            df[c] = df[c].astype("string").fillna("unk")
+    return df
+
+
 def load(path: Path = RAW) -> pd.DataFrame:
     if not path.exists():
         raise FileNotFoundError(f"{path} not found. Run `make data` (scripts/download_data.py).")
     df = pd.read_csv(path, usecols=lambda c: c not in ("title", "desc"))
     df["period"] = pd.to_datetime(df["issue_d"], format="%b-%Y")
     df["quarter"] = df["period"].dt.to_period("Q")
-    df["emp_length_yrs"] = _emp_to_years(df["emp_length"])
-    df["zip3"] = df["zip_code"].astype("string").str[:3].fillna("unk")
-    df["addr_state"] = df["addr_state"].astype("string")
-    for c in CATEGORICAL:
-        df[c] = df[c].astype("string").fillna("unk")
+    df = add_features(df)
     return df.sort_values("period").reset_index(drop=True)
 
 

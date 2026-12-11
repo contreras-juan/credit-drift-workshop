@@ -1,4 +1,4 @@
-.PHONY: setup data baseline censoring synthetic compliance test clean
+.PHONY: setup data baseline censoring synthetic compliance model serve test clean
 
 # scripts only save figures; notebooks keep inline plots
 export MPLBACKEND = Agg
@@ -21,6 +21,12 @@ synthetic:  ## Part B: SYNTHETIC drift injected into the clean 2015 window (need
 
 compliance:  ## Compliance exercise on SYNTHETIC protected attributes (Kaggle file preferred, Zenodo fallback)
 	uv run python -m beyond_the_notebook.compliance
+
+model: data  ## Train and save the served model artifact
+	uv run python -m beyond_the_notebook.serving
+
+serve:  ## Serve the model on http://localhost:8000/docs
+	uv run uvicorn beyond_the_notebook.serving:app --port 8000
 
 test:
 	uv run pytest -q
