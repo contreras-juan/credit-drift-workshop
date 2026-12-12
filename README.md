@@ -2,6 +2,32 @@
 
 Caso de estudio para un taller de 4 horas (Universidad Javeriana): cómo un modelo de scoring de crédito pasa de un notebook a producción y por qué falla en silencio.
 
+## Requisitos para el devcontainer
+Para trabajar dentro del contenedor (la opción recomendada en el taller) necesitas:
+
+| Requisito | Detalle |
+|---|---|
+| [Docker Desktop](https://www.docker.com/products/docker-desktop/) | (o Docker Engine en Linux) instalado y **en ejecución** antes de abrir el proyecto |
+| [VS Code](https://code.visualstudio.com/) | |
+| Extensión [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) (`ms-vscode-remote.remote-containers`) | se instala a mano una sola vez; permite "Reopen in Container" |
+| [Git](https://git-scm.com/) | para clonar el repositorio |
+| Conexión a internet en la primera apertura | descarga la imagen `mcr.microsoft.com/devcontainers/python:3.12` y el dataset (~167 MB) |
+| ~4 GB de disco libres y ≥ 4 GB de RAM asignados a Docker | orientativo; no está medido |
+
+Las extensiones de Python y Jupyter (`ms-python.python`, `ms-toolsai.jupyter`) **no** hay que instalarlas: el devcontainer las instala dentro del contenedor. Tampoco necesitas Python ni uv en tu máquina.
+
+Pasos:
+1. `git clone <url-del-repositorio>` y abre la carpeta en VS Code.
+2. Paleta de comandos (`Cmd/Ctrl+Shift+P`) → **Dev Containers: Reopen in Container**.
+3. Espera a que termine `postCreateCommand` (instala uv, ejecuta `make setup`: dependencias y descarga del dataset). La primera vez tarda varios minutos.
+4. Abre un cuaderno de `notebooks/` y elige el kernel de `.venv`, o ejecuta `make baseline` en la terminal.
+
+Los puertos de `make serve` (8000) y `make slides` (8123) los reenvía VS Code automáticamente a tu navegador.
+
+Sin Docker: usa Colab (cada cuaderno tiene su botón "Open in Colab") o `make setup` local con [uv](https://docs.astral.sh/uv/).
+
+---
+
 El repositorio cubre el taller completo, en siete bloques:
 
 | Bloque | Cuaderno | Tema |
